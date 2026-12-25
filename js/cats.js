@@ -1,8 +1,13 @@
-/* Kiwi and Fig, one character per pixel. Rows in `step` replace the legs
+/* FLOOR 4: THE ROYAL QUARTERS
+   Remove your shoes. Lower your voice. One resident is a princess, and the
+   other one is asleep in the hallway because he forgot where the room was.
+
+   Kiwi and Fig, one character per pixel. Rows in `step` replace the legs
    while a cat is walking.
    F fur, D dark stripes, L light fur, I inner ear, Y eye, P pupil,
    N nose, C collar, B bell, W white fur, O rusty orange, T tiara, J jewel */
 const CATS = {
+  // BOSS: Princess Kiwi. Level: how dare you ask. Attack: Disappointed Blink.
   // Small, golden brown and mostly fluff: big ruff, white ear tufts, dark crown
   Kiwi: {
     speed: 50, pace: 130,
@@ -39,11 +44,13 @@ const CATS = {
       "....LLL..LLL...LLLL....LLLL...",
     ],
   },
+  // NEIGHBORHOOD MENACE (self-reported): Fig. Intelligence 1, Heart 99. Immune to
+  // psychic damage, since there's nothing for it to hit.
   // Big grey tabby, enormous pupils, blue collar with a bell
   Fig: {
     speed: 34, pace: 190,
     says: ["hi!! hi. hi!", "where was I going", "I found a foot! it's mine!", "you're my best friend. who are you", "is it food?", "I had a thought but it left"],
-    // Every so often, the brain cell fires
+    // RARE DROP: Every so often, the brain cell fires. Stand clear.
     rare: [
       "Every outage is just an assumption that finally met reality.",
       "We knock things off the table to learn which ones matter to you.",
@@ -91,6 +98,7 @@ const CATS = {
   },
 };
 
+// Roll a d8. On a 1, someone gets wise or someone starts yelling.
 // A random line, never the same one twice in a row
 function catLine(name, last) {
   const { says, rare = [] } = CATS[name];

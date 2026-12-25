@@ -1,5 +1,8 @@
-/* Personal touches: achievements, loot boxes and a hockey game. */
+/* FLOOR 3: THE LOOT GOBLIN'S OFFICE
+   Achievements, loot boxes, a fox and a hockey game.
+   The goblin is on break. Take a number. The number is 4. It's always 4. */
 const Extras = (() => {
+  // The dungeon's opinions of you, written in advance. It had a feeling.
   // One per secret: [title, description]. The names match the list in home.js.
   const ACHIEVEMENTS = {
     mines: ["Watch Your Step", "You saw a tiny explosive on a stranger's website and clicked it. Your survival instincts have been noted, and not in a good way."],
@@ -14,6 +17,7 @@ const Extras = (() => {
     crawler: ["Going Down?", "You saw a stairwell and thought it was a good idea. That's exactly how these things start."],
     desktop: ["Nested Computing", "You found a computer inside a website inside your computer. Please don't look for another one inside that."],
   };
+  // Tested for balance by nobody. The tiara has already been claimed.
   const LOOT = [
     ["Free Trial CD-ROM", "1,000 free hours of something. Also works as a coaster."],
     ["Dial-Up Scroll", "Summons a horrible screech. Nobody in the house can use the phone."],
@@ -42,6 +46,7 @@ const Extras = (() => {
     wait();
   }
 
+  // Loot boxes with no microtransactions. The dungeon's shareholders are furious.
   // You get one box per secret found, and never the same item twice
   const lootApp = (store) => ({
     title: "Loot Boxes", icon: "loot", w: 32, h: 36,
@@ -82,7 +87,9 @@ const Extras = (() => {
     },
   });
 
-  /* Jagger pops up from behind the taskbar, says hi and ducks back down */
+  /* NPC: Jagger. Class: Bard, probably. Alignment: Chaotic Helpful.
+     Two pairs of shoes, and strong feelings about both. Drops: advice.
+     He pops up from behind the taskbar, says hi and ducks back down */
   const onFirefox = /firefox|fxios/i.test(navigator.userAgent);
   const FOX_SAYS = [
     // Browsers
@@ -120,7 +127,7 @@ const Extras = (() => {
     talk();
   }
 
-  /* Hockey: you're #4. Stop the puck carriers before they reach your net. */
+  /* MINI-BOSS ARENA: hockey. Twist: the mini-boss is you, and you're #4. Stop the puck carriers before they reach your net. */
   const hockeyApp = (store) => ({
     title: "Open Ice '94", icon: "hockey", w: 30, h: 45,
     render(body, win) {
@@ -191,6 +198,7 @@ const Extras = (() => {
           if (f.down) { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= 0.97; f.vy *= 0.97; f.spin += 9 * dt; f.down += dt; }
           else {
             f.t += dt; f.step += dt * 12;
+            // MOB: Puck Carrier. Level 7. Believes he can go through the middle. He cannot.
             // weave across the ice, then cut to the net
             const want = f.y < 180 ? f.lane + Math.sin(f.t * 2.2) * 34 : W / 2;
             f.x += Math.max(-70, Math.min(70, (want - f.x) * 3)) * dt;
@@ -263,7 +271,8 @@ const Extras = (() => {
     },
   });
 
-  /* Desktop pets that stroll along the top of the taskbar */
+  /* WARNING: these are not your pets. You are their staff.
+     Desktop pets that stroll along the top of the taskbar */
   let cats = [];
   function toggleCats() {
     if (cats.length) { for (const c of cats) c.el.remove(); cats = []; return; }

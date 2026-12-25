@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* Writes a plain HTML copy of the resume into index.html, for visitors and
+/* THE SCRIBE. Never sleeps, never complains, copies one resume forever.
+   Writes a plain HTML copy of the resume into index.html, for visitors and
    search engines that don't run JavaScript. Run it after editing js/content.js:
 
      node tools/build_resume.js            update index.html

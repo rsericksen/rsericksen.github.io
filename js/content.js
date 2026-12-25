@@ -1,5 +1,9 @@
 /* ------------------------------------------------------------------
+   FLOOR 1: THE TUTORIAL GUILD
+   Everything here is true. It's the only floor where that's promised.
    EVERYTHING ABOUT YOU LIVES IN THIS FILE.
+   (Note to Ryan: "you" means you. Hello again.)
+
    Change something, save, and reload the page. If you changed the resume,
    skills, links or contact details, also run: node tools/build_resume.js
    (Also update the title and descriptions in index.html,
@@ -25,7 +29,8 @@ const CONTENT = {
     "Home is now the Richmond, Virginia area, where I live with two cats who have yet to pay rent. If there's music on, odds are good that it's Rush, Genesis or The Wonder Years. I don't see why anyone should have to pick between prog and pop punk.",
   ],
 
-  // Shown beside your portrait in About Me
+  // Character sheet. Shown beside your portrait in About Me.
+  // Constitution, Charisma and Vertical Leap withheld at the crawler's request.
   facts: [
     ["Currently", "Software Engineer at Capital One"],
     ["Previously", "SHI International, Eyeview"],
@@ -44,6 +49,7 @@ const CONTENT = {
     { name: "Dungeon Crawler Carl", icon: "loot", detail: "If this website starts handing you achievements in a sarcastic tone, blame these books." },
   ],
 
+  // Party members. One is royalty. One is Fig.
   // The cats that wander along the taskbar. They're drawn in js/cats.js.
   cats: ["Kiwi", "Fig"],
 
@@ -92,6 +98,7 @@ const CONTENT = {
     ],
   },
 
+  // Skill levels not shown, because everybody online is a level 15 at everything.
   // Shown as a Device Manager tree, and listed on the resume
   skills: [
     { group: "Languages", items: ["Java", "TypeScript", "JavaScript", "Python", "C#"] },
@@ -101,6 +108,7 @@ const CONTENT = {
     { group: "Practices", items: ["Microservices Architecture", "Vulnerability Management (Mend)", "Resiliency & Failover Testing", "Agile/Scrum"] },
   ],
 
+  // Quest log. Completed quests only. The abandoned ones know what they did.
   // Add code: "https://..." for a second "View code" button
   projects: [
     {
@@ -135,7 +143,7 @@ const CONTENT = {
     { name: "LinkedIn", url: "https://www.linkedin.com/in/rsericksen" },
   ],
 
-  // Scrolls across the welcome window
+  // The town crier. Paid by the asterisk. Scrolls across the welcome window
   ticker: "Welcome to my homepage!  ***  Thanks for stopping by  ***  Sign the guestbook before you go  ***  There may be a few secrets hidden around here...",
 
   // Friends' sites or favorites. The webring at the bottom of the page stays
@@ -143,6 +151,7 @@ const CONTENT = {
   webring: [
   ],
 
+  // Cursed items. Do not equip the resumes.
   recycleBin: [
     ["resume_FINAL.doc", "24 KB"],
     ["resume_FINAL_v2.doc", "24 KB"],

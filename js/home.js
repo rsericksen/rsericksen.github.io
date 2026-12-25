@@ -1,4 +1,10 @@
-/* Builds the homepage, then hides things in it. */
+/* FLOOR 2: THE HOMEPAGE
+   Builds the page, then hides things in it.
+
+   NEW ACHIEVEMENT!  Read the Trap Diagram
+   The dungeon went to real trouble to hide these secrets, and you walked in
+   through the maintenance door with a flashlight. It isn't angry. It's just
+   going to remember this. Reward: all of the answers and none of the joy. */
 {
   const $ = (id) => document.getElementById(id);
   const c = CONTENT;
@@ -10,7 +16,7 @@
 
   const loot = Extras.lootApp(store);
 
-  /* ================= Easter eggs =================
+  /* ================= Easter eggs (trap control room, please don't lean on anything) =================
      Type the word anywhere on the page, or in Start > Run. Each one
      also has something to click (see "Hiding places" further down). */
   const eggs = {
@@ -49,6 +55,7 @@
     eggs[name]();
     announce();
   }
+  // Even a dungeon has manners: nobody gets congratulated mid-bodycheck.
   // Achievements wait until nothing is covering the page and no game is on. The desktop secret
   // leaves the page, so its achievement shows up when the visitor returns.
   let waiting;
@@ -62,9 +69,11 @@
     waiting = setTimeout(announce, 400);
   }
   addEventListener("pageshow", announce);
+  // For crawlers who see a thing that did nothing and click it four more times. Our people.
   // Runs fn on every nth click
   const onNth = (el, n, fn) => { let k = 0; el.addEventListener("click", () => { if (++k % n === 0) fn(); }); };
 
+  // The void. It stares back, but only at about 60 frames per second.
   function starfield() {
     const canvas = h("canvas", {});
     const el = Shell.screen("stars", [canvas, h("span", { class: "sr-only" }, "Screensaver. Press to close.")]);
@@ -126,6 +135,7 @@
       h("div", { class: "ring" }, h("a", { class: "btn", href: "#resume" }, "Read my resume"), c.projects.length > 0 && h("a", { class: "btn", href: "#projects" }, "See my projects"), h("a", { class: "btn", href: "#contact" }, "Sign the guestbook"))),
     ticker].filter(Boolean)));
 
+  // MOB: The Close Button. Level 3. Looks harmless. Weakness: none. Yours: curiosity.
   let slips = 0;
   const excuses = ["You can't close this window. It's load-bearing.", "Please stop. This is your last warning."];
   const titles = { about: "About Me", resume: "Resume.doc", projects: "My Projects", skills: "Skill Manager", contact: "Sign My Guestbook" };
@@ -187,7 +197,9 @@
   ]);
   $("clock").addEventListener("click", () => WM.open("display"));
 
-  /* ================= Hiding places ================= */
+  /* ================= Hiding places =================
+     If you're reading this part first, you're either a cheater or a recruiter.
+     One of those is welcome to email me. */
   onNth(document.querySelector("#about .portrait"), 5, () => egg("stars"));     // poke the portrait 5 times
   onNth(document.querySelector("#home .titlebar .icon"), 5, () => egg("desktop")); // globe on the Welcome window, 5 times
   $("about").addEventListener("click", (e) => { if (e.target.closest('[data-icon="cat"]')) egg("cats"); }); // cat icon in Interests

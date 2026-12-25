@@ -1,4 +1,6 @@
-/* Start menu, clock and full-screen screens, shared by both pages. */
+/* THE FRONT DESK
+   Start menu, clock and full-screen screens, shared by both pages.
+   The clock is accurate, which is more than most dungeons will give you. */
 const Shell = (() => {
   const $ = (id) => document.getElementById(id);
   const labels = { about: "About Me", resume: "Resume.doc", projects: "My Projects", skills: "Skills", contact: "Contact Me", mines: "Minesweeper", bin: "Recycle Bin", display: "Display" };

@@ -1,4 +1,6 @@
-/* Window manager: opening, focusing, moving, resizing, minimising. */
+/* THE WINDOW MANAGER. Level 98. Has seen every way a window can be dragged off
+   the edge of a screen, and has put every one of them back without complaint.
+   Handles opening, focusing, moving, resizing, minimising. */
 
 const WM = (() => {
   const desktop = document.getElementById("desktop");

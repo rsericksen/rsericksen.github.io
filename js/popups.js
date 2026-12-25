@@ -1,4 +1,5 @@
-/* On the homepage, WM.open("resume") swaps that window into view (home.js does
+/* PORTAL MAINTENANCE
+   On the homepage, WM.open("resume") swaps that window into view (home.js does
    the swapping), and anything that isn't a section opens as a small floating window. */
 const WM = (() => {
   const open_ = new Map(); // id -> { el, task, back }

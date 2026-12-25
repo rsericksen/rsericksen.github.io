@@ -1,4 +1,4 @@
-/* The secret desktop (desktop.html). */
+/* THE SECRET FLOOR: a whole desktop (desktop.html) behind a globe nobody asked you to click. */
 {
   document.getElementById("site-name").textContent = `${CONTENT.name}, ${CONTENT.role}`;
   const goHome = () => { location.href = "index.html"; };

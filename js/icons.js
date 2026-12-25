@@ -1,4 +1,6 @@
-/* 32x32 pixel icons, drawn as SVG so they stay sharp at any size. */
+/* THE STAINED GLASS WORKSHOP
+   Every one of these was a rectangle once. Most of them still are.
+   32x32 pixel icons, drawn as SVG so they stay sharp at any size. */
 const ICONS = (() => {
   // r("color", x, y, w, h, x, y, w, h, ...) draws rectangles
   const r = (c, ...n) => {

@@ -1,4 +1,4 @@
-/* Shared by both pages. */
+/* THE TOOL SHED. Shared by both pages. One hammer, extremely well used. */
 
 // Small DOM helper. Strings become text, never markup.
 function h(tag, props = {}, ...kids) {

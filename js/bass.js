@@ -1,4 +1,8 @@
-/* A playable bass, modeled on the real one. Every note is made from scratch
+/* FLOOR 5: THE BASSMENT
+   (The dungeon would like to apologize for that. The dungeon will not.)
+
+   ITEM: Bass of Mild Property Damage. +5 Rhythm, -5 Relationship with Downstairs.
+   A playable bass, modeled on the real one. Every note is made from scratch
    with a plucked-string simulation (Karplus-Strong), so there are no sound files. */
 const Bass = (() => {
   // Top to bottom, the way the neck is drawn: G D A E
@@ -14,6 +18,8 @@ const Bass = (() => {
   const FRETS = 12;
   const freq = (midi) => 440 * 2 ** ((midi - 69) / 12);
 
+  // Spell: Summon String. Components: noise, a circle, and an audio engineering degree
+  // that has been waiting its entire life for this function.
   // A burst of noise goes round a loop one wavelength long, losing its top end on every lap
   function pluck(rate, hz, seconds = 3) {
     const out = new Float32Array((rate * seconds) | 0);
@@ -54,7 +60,7 @@ const Bass = (() => {
     box("#8b8f98", 364, 50, 16, 68); box("#d9dce2", 364, 50, 16, 3);
     for (const s of [0, 1, 2, 3]) { box("#e4e6ea", 366, stringY(s) - 4, 10, 8); box("#9a9ea8", 366, stringY(s) + 3, 10, 1); }
 
-    // Headstock and its four clover-shaped tuners
+    // Headstock and its four clover-shaped tuners. Unlike real ones, these stay in tune.
     for (let i = 0; i < 4; i++) {
       const x = 17 + i * 18, y = 122 + i * 3;
       box("#a8acb4", x - 1, y - 14, 3, 12);

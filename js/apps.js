@@ -1,4 +1,5 @@
-/* What goes inside each window. Sizes (w, h) are in rem: 10px each. */
+/* FLOOR 6: THE FURNISHED ROOMS
+   What goes inside each window. Sizes (w, h) are in rem: 10px each. */
 
 const mailto = (subject = "", body = "") => {
   const q = [subject && "subject=" + encodeURIComponent(subject), body && "body=" + encodeURIComponent(body)].filter(Boolean).join("&");
@@ -6,6 +7,7 @@ const mailto = (subject = "", body = "") => {
 };
 const outLink = (url, cls, ...kids) => h("a", { href: url, class: cls, target: "_blank", rel: "noopener" }, ...kids);
 
+// MIMIC: looks like a monitor, contains a software engineer.
 // A big beige monitor. The markup is ours; the photo is added as an attribute.
 function bigMonitor(screen) {
   return h("template", { html: `<svg viewBox="0 0 130 118" aria-hidden="true">
