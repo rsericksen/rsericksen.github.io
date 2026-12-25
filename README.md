@@ -26,6 +26,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 | `js/extras.js` | Achievements, loot and the hockey game |
 | `js/bass.js` | The playable bass |
 | `css/style.css`, `css/home.css` | The shared Windows look, and the homepage layout |
+| `images/` | The TV and PlayStation, the portrait and photo that go on its screen, and the link preview |
 | `404.html` | The page for broken links |
 | `tools/build_resume.js` | Copies the resume into `index.html` for people and search engines without JavaScript. Run `node tools/build_resume.js` after changing it |
 | `tools/retro_photo.py` | Turns a photo into a Game Boy Camera style picture (macOS) |
@@ -35,4 +36,4 @@ The page title, description and link preview are in `index.html`.
 ## Credits
 
 - The pixel fonts are "MS Sans Serif" and "MS Sans Serif Bold" by lou, licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), by way of [98.css](https://github.com/jdan/98.css). Details are in [`fonts/CREDITS.txt`](fonts/CREDITS.txt).
-- This is a fan-made tribute. It isn't affiliated with Microsoft, the New Jersey Devils, or *Dungeon Crawler Carl*.
+- This is a fan-made tribute. It isn't affiliated with Microsoft, Sony, Square Enix, the New Jersey Devils, or *Dungeon Crawler Carl*.

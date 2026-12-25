@@ -20,7 +20,10 @@ const CONTENT = {
   tagline: "Specializing in financial-grade reliability, security, and cloud infrastructure",
   location: "Glen Allen, Virginia",
   email: "rsericksen@gmail.com",
-  photo: "me-gameboy.png", // e.g. "me-gameboy.png", made with tools/retro_photo.py. Shown on the monitor in About Me
+  // On the TV in About Me. Player one gets the first, player two gets the second.
+  // Any picture works, but 100 x 114 pixels fits the screen exactly.
+  portrait: "images/me-ff7.png",
+  photo: "images/me-photo.png",
 
   about: [
     "Hi, I'm Ryan. I'm a backend software engineer who works on real-time payments. At Capital One I was part of the team that launched FedNow, and I spend my days on services that need to be secure and stay up.",

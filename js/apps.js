@@ -7,8 +7,8 @@ const mailto = (subject = "", body = "") => {
 };
 const outLink = (url, cls, ...kids) => h("a", { href: url, class: cls, target: "_blank", rel: "noopener" }, ...kids);
 
-// MIMIC: looks like a monitor, contains a software engineer.
-// A big beige monitor. The markup is ours; the photo is added as an attribute.
+// A big beige monitor, for Display Properties. It used to have a software engineer
+// in it. He has been relocated to a television. He seems happier.
 function bigMonitor(screen) {
   return h("template", { html: `<svg viewBox="0 0 130 118" aria-hidden="true">
     <path fill="#8a8674" d="M42 92h46v10H42z"/><path fill="#d8d4c0" d="M28 101h74l6 12H22z"/><path fill="#8a8674" d="M22 113h86v4H22z"/>
@@ -59,15 +59,22 @@ const APPS = {
     title: "About Me", icon: "about", w: 52, h: 50,
     render(body) {
       const c = CONTENT;
-      const face = bigMonitor('<path fill="#008080" d="M0 0h101v64H0z"/><path fill="#ffd94a" d="M22 64c0-14 12-19 28-19s29 5 29 19z"/><path fill="#e8b070" d="M43 37h15v11c-4 5-11 5-15 0z"/><path fill="#ffd0a0" d="M36 18h29v13c0 9-7 15-14.500 15S36 40 36 31z"/><path fill="#6a3010" d="M33 27V17c0-8 8-12 18-12s17 5 17 12v10h-4v-8c-9 1-18 0-22-4-1 4-3 5-5 5v7z"/><path d="M43 27h3v4h-3zM55 27h3v4h-3z"/><path fill="none" stroke="#a04030" stroke-width="1.500" d="M45 37c3 3 8 3 11 0"/>');
-      if (c.photo) {
-        const img = document.createElementNS("http://www.w3.org/2000/svg", "image");
-        for (const [k, v] of Object.entries({ href: c.photo, width: 101, height: 64, preserveAspectRatio: "xMidYMid slice", style: "image-rendering: pixelated" })) img.setAttribute(k, v);
-        face.querySelector("svg").replaceChildren(img);
-      }
+      // Controller ports one and two are both live. Player two is the final form.
+      const faces = [c.portrait, c.photo].filter(Boolean).map((src, i) =>
+        h("img", { class: "face", src, alt: i ? "A low-resolution photo of " + c.name : "Pixel-art portrait of " + c.name, hidden: i > 0 }));
+      const swap = (n) => (e) => {
+        e.stopPropagation(); // a button press isn't a poke
+        if (!faces[n]?.hidden) return;
+        faces.forEach((f, i) => { f.hidden = i !== n; });
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) faces[n].animate?.([{ filter: "brightness(4) saturate(0)" }, { filter: "none" }], { duration: 240, easing: "steps(4)" });
+      };
+      const tv = [
+        h("img", { class: "tv", src: "images/playstation.png", alt: "", width: 240, height: 268 }), faces,
+        faces.length > 1 && [1, 2].map((n) => h("button", { class: "pad p" + n, type: "button", "aria-label": "Controller " + n, onclick: swap(n - 1) })),
+      ];
       const general = h("div", {},
         h("div", { class: "about-top" },
-          h("div", { class: "portrait" }, face),
+          h("div", { class: "portrait" }, tv),
           h("div", {},
             h("h3", { class: "about-name" }, c.name),
             h("p", { class: "about-role" }, [c.role, c.location].filter(Boolean).join(" | ")),
