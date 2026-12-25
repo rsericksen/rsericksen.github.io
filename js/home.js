@@ -36,21 +36,40 @@
     cats: Extras.toggleCats,
     fox: Extras.showFox,
     bass: () => WM.popup("bass", Bass.app()),
-    crawler: () => WM.popup("loot", loot),
+    crawler: () => WM.popup("stairs", Extras.stairsApp(store, calm, () => WM.popup("loot", loot))),
     desktop: () => Shell.boot(() => { try { sessionStorage.setItem("booted", "1"); } catch { /* fine */ } location.href = "desktop.html"; }),
   };
   const aliases = { kiwi: "cats", fig: "cats", jagger: "fox" };
   const total = Object.keys(eggs).length;
-  const showAchievements = () => WM.popup("achievements", Extras.achievementsApp(store));
+  const showAchievements = () => WM.popup("achievements", Extras.achievementsApp(store, () => showCleared(), startOver));
   const tally = h("button", { type: "button", class: "tally", title: "Read your achievements", onclick: showAchievements });
   const showTally = () => {
     const n = store.get("eggs", []).length;
     tally.textContent = n === total ? `Secrets found: all ${total}. You win the internet.` : `Secrets found: ${n} of ${total}`;
   };
+  // All of them? Really? Queues the big announcement, once, ever.
+  function checkCleared() {
+    if (store.get("cleared", false) || store.get("eggs", []).length < total) return;
+    store.set("cleared", true);
+    store.set("announce", [...store.get("announce", []), "cleared"]);
+    dispatchEvent(new Event("cleared"));
+  }
+  // New game, minus the plus. Forgets every secret, prize and level. High scores stay.
+  function startOver() {
+    for (const k of ["eggs", "announce", "loot", "cleared", "legendary", "floor"]) store.set(k, null);
+    const s = Settings.load();
+    if (Settings.handhelds.some(([id]) => id === s.scheme)) { s.scheme = "standard"; Settings.apply(s); Settings.save(s); }
+    for (const id of ["achievements", "loot", "cleared", "display"]) WM.close(id);
+    document.querySelector(".toast")?.remove();
+    dispatchEvent(new Event("cleared")); // the TV checks its save file
+    showTally();
+  }
+  const showCleared = () => WM.popup("cleared", Extras.clearedApp(store, total, calm));
   function egg(name) {
     const found = new Set(store.get("eggs", []));
     if (!found.has(name)) store.set("announce", [...store.get("announce", []), name]);
     store.set("eggs", [...found.add(name)].filter((n) => Object.hasOwn(eggs, n)));
+    checkCleared();
     showTally();
     eggs[name]();
     announce();
@@ -63,12 +82,13 @@
     clearTimeout(waiting);
     const queue = store.get("announce", []);
     if (!queue.length) return;
-    if (document.querySelector(".screen, .toast, #pop-hockey, #pop-bass")) { waiting = setTimeout(announce, 400); return; }
+    if (document.querySelector(".screen, .toast, #pop-hockey, #pop-bass, #pop-stairs")) { waiting = setTimeout(announce, 400); return; }
     store.set("announce", queue.slice(1));
-    Extras.toast(queue[0], () => WM.popup("loot", loot));
+    if (queue[0] === "cleared") showCleared();
+    else Extras.toast(queue[0], () => WM.popup("loot", loot));
     waiting = setTimeout(announce, 400);
   }
-  addEventListener("pageshow", announce);
+  addEventListener("pageshow", () => { checkCleared(); announce(); });
   // For crawlers who see a thing that did nothing and click it four more times. Our people.
   // Runs fn on every nth click
   const onNth = (el, n, fn) => { let k = 0; el.addEventListener("click", () => { if (++k % n === 0) fn(); }); };

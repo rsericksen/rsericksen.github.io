@@ -74,16 +74,93 @@ const Extras = (() => {
     },
   });
 
+  /* A stairwell with a timer on it. Dawdle and the floor goes, taking the homepage with it.
+     The homepage gets better. */
+  const stairsApp = (store, calm, openLoot) => ({
+    title: "Stairwell", icon: "stairs", w: 32, h: 27,
+    render(body, win) {
+      const floor = store.get("floor", 1), next = Math.min(floor + 1, 18);
+      let left = 10;
+      const clock = h("div", { class: "led", role: "timer", "aria-label": "Seconds left" }, "010");
+      const say = h("p", { class: "prose", role: "status" }, `Floor ${floor} is closing for renovations, by which we mean falling into a hole. The stairs are right there.`);
+      const go = h("button", { type: "button", class: "btn", "data-focus": true, onclick: () => land(`You took the stairs like a professional. Welcome to floor ${next}. It looks identical. The budget ran out.`) }, "Take the stairs");
+      const row = h("div", { class: "row" }, go);
+      const land = (text) => {
+        clearInterval(timer);
+        store.set("floor", next);
+        say.textContent = text;
+        const loot = h("button", { type: "button", class: "btn", onclick: () => { WM.close("stairs"); openLoot(); } }, "Go to loot");
+        row.replaceChildren(loot);
+        loot.focus({ preventScroll: true });
+      };
+      const timer = setInterval(() => {
+        if (!win.isConnected) return clearInterval(timer); // closed the window. The floor respects that
+        clock.textContent = String(--left).padStart(3, "0");
+        if (left === 3) say.textContent = "Most people are on the stairs by now. Just an observation.";
+        if (left > 0) return;
+        const page = document.getElementById("page");
+        if (!calm()) {
+          page.classList.add("collapse");
+          setTimeout(() => page.classList.remove("collapse"), 2600);
+        }
+        land(`The floor collapsed with you on it. You landed on floor ${next}, on your dignity. The homepage broke your fall.`);
+      }, 1000);
+      body.append(h("div", { class: "loot legend" }, h("h2", {}, "Floor collapse in"), clock, say, row));
+    },
+  });
+
+  /* FLOOR BOSS DEFEATED. The floor was a homepage. The boss was your free time.
+     For finding every secret: one Legendary box, four color schemes and a level for Ryan. */
+  const clearedApp = (store, total, calm) => ({
+    title: "Floor Cleared", icon: "loot", w: 38, h: 40,
+    render(body, win) {
+      const wear = (scheme, label) => h("button", { type: "button", class: "btn", onclick: () => { const s = { ...Settings.load(), scheme }; Settings.apply(s); Settings.save(s); } }, label);
+      const prize = h("div", { class: "prize", role: "status" });
+      const box = icon("loot");
+      const open = h("button", { type: "button", class: "btn", "data-focus": true, onclick() {
+        open.disabled = true;
+        box.classList.add("shake");
+        setTimeout(() => {
+          store.set("legendary", true);
+          open.remove(); reveal();
+          prize.querySelector("button").focus({ preventScroll: true });
+          prize.scrollIntoView({ block: "nearest" });
+        }, calm() ? 0 : 900);
+      } }, "Open the Legendary box");
+      const reveal = () => {
+        box.classList.remove("shake");
+        prize.append(
+          h("h3", {}, "You got: Bag of Old Handhelds!"),
+          h("p", { class: "prose" }, "Soul-bound. Needs ten batteries, and every one of them is dead. Grants four color schemes, which now live in Display."),
+          h("div", { class: "row" }, Settings.handhelds.map(([id, name]) => wear(id, name)), wear("standard", "Regular colors")),
+          h("p", { class: "prose" }, "Also, Ryan absorbed the leftover experience and reached level 99. He did nothing to earn this."),
+          h("div", { class: "row" }, h("button", { type: "button", class: "btn", onclick: () => { WM.close("cleared"); WM.open("about"); } }, "Go look at him")));
+      };
+      body.append(h("div", { class: "loot legend" }, box,
+        h("h2", {}, "New Achievement!"), h("h3", {}, "Hundred Percenter"),
+        h("p", { class: "prose" }, `You found all ${total} secrets on a stranger's homepage. The resume was one click away the entire time. You looked under the taskbar instead.`),
+        h("p", { class: "prose" }, "We're told this is the part where we say we're proud of you. Fine. Don't make it weird."),
+        open, prize));
+      if (store.get("legendary", false)) { open.remove(); reveal(); }
+    },
+  });
+
   // Every achievement earned so far, to read again. The rest stay a mystery.
-  const achievementsApp = (store) => ({
+  const achievementsApp = (store, openCleared, startOver) => ({
     title: "Achievements", icon: "loot", w: 38, h: 42,
     render(body) {
       const found = store.get("eggs", []).filter((name) => ACHIEVEMENTS[name]), all = Object.keys(ACHIEVEMENTS).length;
       body.append(h("div", { class: "loot" },
         h("p", {}, `Earned: ${found.length} of ${all}`),
+        store.get("cleared", false) && h("button", { type: "button", class: "btn", onclick: openCleared }, "Hundred Percenter: see your prize"),
         h("ul", { class: "field", tabindex: "0", "data-focus": true, "aria-label": "Achievements" },
           found.map((name) => h("li", {}, h("b", {}, ACHIEVEMENTS[name][0]), h("p", { class: "prose" }, ACHIEVEMENTS[name][1]))),
-          found.length < all && h("li", {}, h("b", {}, "???"), h("p", { class: "prose" }, `${all - found.length} still out there. Start > Run > help has hints.`)))));
+          found.length < all && h("li", {}, h("b", {}, "???"), h("p", { class: "prose" }, `${all - found.length} still out there. Start > Run > help has hints.`))),
+        found.length > 0 && h("button", { type: "button", class: "btn", onclick(e) {
+          if (e.target.dataset.sure) return startOver();
+          e.target.dataset.sure = 1;
+          e.target.textContent = "Forget everything? Click again";
+        } }, "Start over")));
     },
   });
 
@@ -319,5 +396,5 @@ const Extras = (() => {
     });
   }
 
-  return { toggleCats, showFox, toast, lootApp, achievementsApp, hockeyApp };
+  return { toggleCats, showFox, toast, lootApp, achievementsApp, clearedApp, stairsApp, hockeyApp };
 })();

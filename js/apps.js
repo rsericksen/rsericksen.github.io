@@ -67,6 +67,8 @@ function resumeDoc() {
 /* ---------- Display settings, remembered between visits ---------- */
 const Settings = {
   defaults: { scheme: "standard", wall: "auto", font: "auto" },
+  // Prizes for finding every secret. Batteries not included, then or now.
+  handhelds: [["dmg", "Pea Soup", 1989], ["pocket", "Pocket Gray", 1996], ["gbc", "Atomic Purple", 1998], ["gba", "Indigo Advance", 2001]],
   load() {
     try { return { ...this.defaults, ...JSON.parse(localStorage.getItem("display")) }; } catch { return { ...this.defaults }; }
   },
@@ -79,6 +81,8 @@ const Settings = {
     document.querySelector('meta[name="theme-color"]').content = color;
   },
   save(s) { try { localStorage.setItem("display", JSON.stringify(s)); } catch { /* private mode */ } },
+  // True once every secret has been found. Set in home.js. No, typing it in the console doesn't count.
+  cleared() { try { return localStorage.getItem("cleared") === "true"; } catch { return false; } },
 };
 
 const APPS = {
@@ -96,7 +100,9 @@ const APPS = {
         paint();
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) tube.animate?.([{ filter: "brightness(4) saturate(0)" }, { filter: "none" }], { duration: 240, easing: "steps(4)" });
       };
-      const set = h("img", { class: "tv", src: "images/playstation.png", alt: "", width: 240, height: 268 });
+      const save = () => (Settings.cleared() ? "images/playstation-lv99.png" : "images/playstation.png");
+      const set = h("img", { class: "tv", src: save(), alt: "", width: 240, height: 268 });
+      addEventListener("cleared", () => { set.src = save(); }); // ding
       const tube = h("canvas", { class: "tube", "aria-hidden": "true", width: 1, height: 1 });
       const paint = () => drawTube(tube, set, faces.find((f) => !f.hidden));
       for (const img of [set, ...faces]) img.addEventListener("load", paint);
@@ -309,7 +315,8 @@ const APPS = {
       body.append(h("div", { class: "panel scroll display" },
         h("div", { class: "preview" }, bigMonitor(
           '<path fill="var(--desk)" d="M0 0h101v64H0z"/><path fill="var(--face)" d="M16 10h66v38H16zM0 57h101v7H0z"/><path fill="var(--title-a)" d="M18 12h62v6H18z"/><path fill="var(--field)" d="M18 20h62v26H18z"/><path fill="var(--sel)" d="M22 24h30v4H22z"/><path fill="var(--field-text)" d="M22 32h48v2H22zM22 37h40v2H22z"/>')),
-        pick("scheme", "Color scheme:", [["standard", "Standard"], ["plum", "Plum"], ["spruce", "Spruce"], ["jersey", "New Jersey"], ["hotdog", "Hot Dog Stand"], ["contrast", "High Contrast"]]),
+        pick("scheme", "Color scheme:", [["standard", "Standard"], ["plum", "Plum"], ["spruce", "Spruce"], ["jersey", "New Jersey"], ["hotdog", "Hot Dog Stand"], ["contrast", "High Contrast"],
+          ...(Settings.cleared() ? Settings.handhelds.map(([id, name, year]) => [id, `${name} (${year})`]) : [])]),
         pick("wall", "Wallpaper:", [["auto", "Automatic"], ["none", "(None)"], ["stars", "Stars"], ["clouds", "Clouds"], ["tiles", "Tiles"], ["weave", "Weave"]]),
         pick("font", "Font size:", [["auto", "Automatic"], ["small", "Small Fonts"], ["large", "Large Fonts"]])));
     },

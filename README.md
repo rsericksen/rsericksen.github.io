@@ -6,7 +6,7 @@ My personal site and resume, built like it's 1998: a Windows 9X look, WordArt, a
 
 ![The homepage: a Windows 98 style window with Ryan Ericksen in WordArt lettering over a starfield](images/screenshot.png)
 
-There are eleven secrets hidden on the page, and each one earns an achievement and a loot box. If you're stuck, try **Start > Run** and type `help`. Reading the source counts as cheating, but I respect it.
+There are eleven secrets hidden on the page, and each one earns an achievement and a loot box. Find them all and there's one more prize. If you're stuck, try **Start > Run** and type `help`. Reading the source counts as cheating, but I respect it.
 
 ## Run it
 
