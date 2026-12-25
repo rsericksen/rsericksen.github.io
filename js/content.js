@@ -21,6 +21,8 @@ const CONTENT = {
   about: [
     "Hi, I'm Ryan. I'm a backend software engineer who works on real-time payments. At Capital One I was part of the team that launched FedNow, and I spend my days on services that need to be secure and stay up.",
     "I didn't take the straight road here. My degree is in audio engineering, and I spent a year and a half building and testing data center racks along the way. Now I'm an AWS Certified Solutions Architect.",
+    "I'm a Jersey kid, originally from Springsteen Country and mostly raised near the Shore. Nashville borrowed me for college, then New Jersey took me back, and I worked my way around the central and northern parts of the state. North Jersey never converted me, though. It's pork roll.",
+    "Home is now the Richmond, Virginia area, where I live with two cats who have yet to pay rent. If there's music on, odds are good that it's Rush, Genesis or The Wonder Years. I don't see why anyone should have to pick between prog and pop punk.",
   ],
 
   // Shown beside your portrait in About Me
