@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- GitHub Pages shows this file for any missing address, however deep, so
+     everything is either in here or linked from the top of the site. -->
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; padding: 24px 20px; background: #0000a8; color: #fff; font: 700 17px/1.6 "Courier New", Courier, monospace; }
+main { display: grid; gap: 28px 48px; align-items: center; max-width: 900px; }
+h1 { display: table; margin: 0 auto 20px; padding: 0 1ch; background: #a8a8a8; color: #0000a8; font: inherit; }
+p { margin: 0 0 18px; }
+#path { overflow-wrap: anywhere; }
+a { color: #ff0; }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.host { justify-self: center; text-align: center; }
+.fox { display: block; width: 248px; max-width: 100%; height: auto; margin: 14px auto 0; filter: drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 -1px #fff) drop-shadow(0 1px #fff); }
+.says { display: inline-block; margin: 0; padding: 6px 12px; background: #ffffe1; color: #000; border: 1px solid #000; }
+@media (min-width: 720px) { main { grid-template-columns: 240px 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="host"><p class="says">hey, I'm Jagger.<br>you're lost.</p><img class="fox" src="/images/jagger-boots.svg" width="248" height="260" alt="Pixel art of Jagger, a cartoon fox with swept black hair, a nose ring, ear tunnels, white gloves and black boots with yellow stitching, wagging a finger"></div>
+  <div>
+    <h1>ERROR 404</h1>
+    <p>A fatal exception has occurred. The page <span id="path">you asked for</span> could not be found. Jagger has checked everywhere.</p>
+    <p>* It may have been moved, renamed, or knocked off a table by a cat.<br>* It may never have existed. It was the 90s. Records are spotty.</p>
+    <p><a href="/">Return to the homepage</a><span id="key" hidden>, or press any key to continue _</span></p>
+  </div>
+</main>
+<script>
+let shown = location.pathname;
+try { shown = decodeURI(shown); } catch { /* odd address, show it as it is */ }
+document.getElementById("path").textContent = shown;
+document.getElementById("key").hidden = !matchMedia("(hover: hover)").matches;
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || ["Tab", "Shift", "Control", "Alt", "Meta", "Enter"].includes(e.key)) return;
+  location.href = "/";
+});
+</script>
+</body>
+</html>

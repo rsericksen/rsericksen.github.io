@@ -7,13 +7,22 @@
 <meta name="description" content="Ryan Ericksen is a backend software engineer in Virginia working on real-time payments. Homepage and resume, straight out of the 90s.">
 <meta property="og:title" content="Ryan Ericksen">
 <meta property="og:description" content="Backend software engineer. Homepage and resume, straight out of the 90s.">
+<meta property="og:type" content="website">
+<!-- Link previews need full addresses. Change these if the site moves. -->
+<meta property="og:url" content="https://rsericksen.github.io/">
+<meta property="og:image" content="https://rsericksen.github.io/images/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Windows 98 style window reading: Welcome to the homepage of Ryan Ericksen, Software Engineer, Backend">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#008080">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body class="home">
-<noscript><p class="noscript">This page needs JavaScript. You can reach me at rsericksen@gmail.com.</p></noscript>
+<noscript><p class="noscript">This page is a lot more fun with JavaScript turned on, but here's my resume.</p></noscript>
 <div id="backdrop" aria-hidden="true"></div>
 
 <div id="page">
@@ -34,7 +43,31 @@
   <button type="button" id="clock"></button>
 </div>
 
-<article id="print-resume"></article>
+<!-- Written by tools/build_resume.js from js/content.js. Shown when printing, or without JavaScript. -->
+<article id="print-resume" class="doc">
+<h2>Ryan Ericksen</h2>
+<p>Software Engineer, Backend</p>
+<p><i>Specializing in financial-grade reliability, security, and cloud infrastructure</i></p>
+<p>Glen Allen, Virginia | <a href="mailto:rsericksen@gmail.com">rsericksen@gmail.com</a> | <a href="https://github.com/rsericksen" target="_blank" rel="noopener">github.com/rsericksen</a> | <a href="https://www.linkedin.com/in/rsericksen" target="_blank" rel="noopener">linkedin.com/in/rsericksen</a></p>
+<h3>Summary</h3>
+<p>Backend Software Engineer with 5+ years of experience building secure, high-availability systems for real-time financial infrastructure. AWS Certified Solutions Architect with hands-on expertise in Java, TypeScript, Python, CI/CD automation, and cloud infrastructure. Track record of shipping resilient payment systems, hardening microservices against vulnerabilities, and automating deployment pipelines that reduce release friction.</p>
+<h3>Technical Skills</h3>
+<p class="skill-line"><b>Languages: </b>Java, TypeScript, JavaScript, Python, C#</p>
+<p class="skill-line"><b>Cloud &amp; Infrastructure: </b>AWS (ECS, Fargate, EC2, Route53), CI/CD Pipelines (Jenkins), Automated Deployment</p>
+<p class="skill-line"><b>Databases: </b>AWS RDS Administration, PostgreSQL, SQL</p>
+<p class="skill-line"><b>Frameworks &amp; Tools: </b>Angular, Selenium, Microsoft Dynamics, Azure DevOps, Jira</p>
+<p class="skill-line"><b>Practices: </b>Microservices Architecture, Vulnerability Management (Mend), Resiliency &amp; Failover Testing, Agile/Scrum</p>
+<h3>Work Experience</h3>
+<div class="job"><div class="job-head"><span><b>Capital One</b>, <i>Software Engineer</i></span><i>Jun 2022 – Present</i></div><div>Richmond, Virginia (Remote)</div><ul class="points"><li>Delivered backend services across Capital One’s RTP, ACH, and FedNow payment rails; as part of the team that launched FedNow at Capital One, built core service scaffolding and frameworks and developed robust test suites from the ground up</li><li>Shipped backend features in Java, TypeScript, and JavaScript for the Payment Exchange platform, processing high-volume financial transactions</li><li>Closed security vulnerabilities across core microservices through continuous Mend scanning and proactive remediation, reducing exposure windows</li><li>Automated deployments to AWS ECS and Fargate by building and maintaining Jenkins CI/CD pipelines, cutting release effort and time-to-production</li><li>Led semi-annual resiliency and failover testing using AWS Route53 and ECS, validating uptime for services supporting millions of transactions</li><li>Administered AWS RDS and PostgreSQL database instances supporting payment processing services, managing configuration, access, and reliability</li></ul></div>
+<div class="job"><div class="job-head"><span><b>SHI International Corp.</b>, <i>Jr. Advanced Applications Engineer</i></span><i>Jul 2021 – Jun 2022</i></div><div>Somerset, New Jersey (Remote)</div><ul class="points"><li>Shipped new CRM features for enterprise clients using Microsoft Dynamics and JavaScript</li><li>Owned test automation strategy across enterprise CRM projects, building suites, internal APIs, and single-page applications with C#, JavaScript, Angular, TypeScript, and Selenium</li><li>Maintained Jenkins pipelines powering continuous testing, integration, and deployment across active projects</li><li>Led migration of a full portfolio of projects from Jira to Azure DevOps, preserving history and minimizing team disruption</li></ul></div>
+<div class="job"><div class="job-head"><span><b>SHI International Corp.</b>, <i>Integration Data Center Technician</i></span><i>Jan 2020 – Jul 2021</i></div><div>Piscataway, New Jersey</div><ul class="points"><li>Built, configured, and tested 10+ physical data center racks weekly for enterprise clients under high throughput, resolving hardware issues end-to-end</li></ul></div>
+<div class="job"><div class="job-head"><span><b>Eyeview</b>, <i>Integration Engineer</i></span><i>Jun 2017 – Sep 2017</i></div><div>New York, New York</div><ul class="points"><li>Built Java-based data scrapers and Python automation scripts that streamlined the development team’s workflow, and developed targeted video ad campaigns using Java and third-party APIs</li></ul></div>
+<h3>Certifications</h3>
+<div class="job"><div class="job-head"><span><b>AWS Certified Solutions Architect – Associate</b>, <i>Amazon Web Services</i></span><i>Mar 2023 – Mar 2029</i></div></div>
+<div class="job"><div class="job-head"><span><b>Certified Secure Software Engineer (CSSE)</b>, <i>Capital One</i></span><i>Aug 2022</i></div></div>
+<h3>Education</h3>
+<div class="job"><div class="job-head"><span><b>Belmont University</b></span><i>Aug 2011 – Apr 2015</i></div><div>Nashville, Tennessee</div><ul class="points"><li>Minor in Computer Science; B.S. in Audio Engineering Technology</li></ul></div>
+</article>
 
 <script src="js/content.js"></script>
 <script src="js/icons.js"></script>
@@ -43,6 +76,7 @@
 <script src="js/popups.js"></script>
 <script src="js/shell.js"></script>
 <script src="js/cats.js"></script>
+<script src="js/bass.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/home.js"></script>
 </body>

@@ -45,7 +45,7 @@ a { color: var(--link); }
 .icon { display: block; width: 3.2rem; height: 3.2rem; flex: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .noscript { background: #fff; color: #000; padding: 2rem; font-size: 1.6rem; }
-#print-resume { display: none; }
+.js #print-resume, #print-resume:empty { display: none; }
 
 .btn { border: 0; background: var(--face); color: var(--text); box-shadow: var(--raised); min-height: 2.3rem; padding: .3rem 1.2rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
 .btn:active, .btn[aria-pressed="true"] { box-shadow: var(--pressed); }

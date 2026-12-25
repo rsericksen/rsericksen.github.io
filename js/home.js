@@ -28,12 +28,15 @@
     stars: starfield,
     hockey: () => WM.popup("hockey", Extras.hockeyApp(store)),
     cats: Extras.toggleCats,
+    fox: Extras.showFox,
+    bass: () => WM.popup("bass", Bass.app()),
     crawler: () => WM.popup("loot", loot),
     desktop: () => Shell.boot(() => { try { sessionStorage.setItem("booted", "1"); } catch { /* fine */ } location.href = "desktop.html"; }),
   };
-  const aliases = { kiwi: "cats", fig: "cats" };
+  const aliases = { kiwi: "cats", fig: "cats", jagger: "fox" };
   const total = Object.keys(eggs).length;
-  const tally = h("span", { role: "status" });
+  const showAchievements = () => WM.popup("achievements", Extras.achievementsApp(store));
+  const tally = h("button", { type: "button", class: "tally", title: "Read your achievements", onclick: showAchievements });
   const showTally = () => {
     const n = store.get("eggs", []).length;
     tally.textContent = n === total ? `Secrets found: all ${total}. You win the internet.` : `Secrets found: ${n} of ${total}`;
@@ -53,7 +56,7 @@
     clearTimeout(waiting);
     const queue = store.get("announce", []);
     if (!queue.length) return;
-    if (document.querySelector(".screen, .toast, #pop-hockey")) { waiting = setTimeout(announce, 400); return; }
+    if (document.querySelector(".screen, .toast, #pop-hockey, #pop-bass")) { waiting = setTimeout(announce, 400); return; }
     store.set("announce", queue.slice(1));
     Extras.toast(queue[0], () => WM.popup("loot", loot));
     waiting = setTimeout(announce, 400);
@@ -101,7 +104,7 @@
         WM.close("run");
         if (Object.hasOwn(aliases, name)) egg(aliases[name]);
         else if (Object.hasOwn(eggs, name)) egg(name);
-        else if (name === "help") say("Help", "Try the name of a small explosive, some garbage, a snack in a bun, the night sky, a very blue screen, the sport with a puck, somebody stuck in a dungeon, a furry roommate by name, or the thing your icons sit on.", true);
+        else if (name === "help") say("Help", "Try the name of a small explosive, some garbage, a snack in a bun, the night sky, a very blue screen, the sport with a puck, somebody stuck in a dungeon, a furry roommate by name, a guitar with two strings missing, a clever orange animal, or the thing your icons sit on.", true);
         else say(input.value, `Cannot find "${input.value}". Type help if you're stuck.`);
       } }, h("p", {}, "Type the name of a program and it will open for you."),
         h("label", {}, "Open:", input),
@@ -155,13 +158,13 @@
   $("foot").append(pane("bottom", "The bottom of the page", "file", h("div", { class: "foot-body" },
     ring.length > 0 && h("div", { class: "ring" }, outLink(hop(-1).url, "btn", "<< Previous"), h("span", {}, "My webring"),
       h("button", { type: "button", class: "btn", onclick: () => window.open(hop((Math.random() * ring.length) | 0).url, "_blank", "noopener") }, "Random"), outLink(hop(0).url, "btn", "Next >>")),
-    h("div", { class: "badges" }, badge("a", "Made with a text editor"), badge("b", "Best viewed at 800 x 600"), badge("c", "Under construction", () => egg("hotdog")), badge("d", "Y2K ready!", () => egg("trash")), badge("e", "Let's go Devils!", () => egg("hockey")), badge("f", "Mind the stairwell", () => egg("crawler"))),
+    h("div", { class: "badges" }, badge("a", "Made with a text editor"), badge("b", "Best viewed at 800 x 600"), badge("c", "Under construction", () => egg("hotdog")), badge("d", "Y2K ready!", () => egg("trash")), badge("e", "Let's go Devils!", () => egg("hockey")), badge("f", "Mind the stairwell", () => egg("crawler")), badge("g", "Best viewed with a fox", () => egg("fox"))),
     rainbow, h("p", { class: "fine" }, `\u00a9 ${new Date().getFullYear()} ${c.name}`, speck, h("br"), tally))));
   showTally();
 
   Shell.startMenu([
     ...ids.map((id) => [APPS[id].icon, id === "contact" ? "Guestbook" : Shell.labels[id], () => WM.open(id)]), null,
-    ["display", "Display", () => WM.open("display")], ["file", "Run...", run], null,
+    ["display", "Display", () => WM.open("display")], ["loot", "Achievements", showAchievements], ["file", "Run...", run], null,
     ["shutdown", "Shut Down...", () => Shell.shutDown(() => scrollTo(0, 0))],
   ]);
   $("clock").addEventListener("click", () => WM.open("display"));
@@ -170,6 +173,7 @@
   onNth(document.querySelector("#about .portrait"), 5, () => egg("stars"));     // poke the portrait 5 times
   onNth(document.querySelector("#home .titlebar .icon"), 5, () => egg("desktop")); // globe on the Welcome window, 5 times
   $("about").addEventListener("click", (e) => { if (e.target.closest('[data-icon="cat"]')) egg("cats"); }); // cat icon in Interests
+  $("about").addEventListener("click", (e) => { if (e.target.closest('[data-icon="record"]')) egg("bass"); }); // record icon in Interests
   const konami = "arrowup arrowup arrowdown arrowdown arrowleft arrowright arrowleft arrowright b a";
   let keys = [];
   addEventListener("keydown", (e) => {

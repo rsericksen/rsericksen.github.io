@@ -1,7 +1,8 @@
 /* ------------------------------------------------------------------
    EVERYTHING ABOUT YOU LIVES IN THIS FILE.
-   Change something, save, and reload the page.
-   (Also update the title, descriptions and noscript email in index.html,
+   Change something, save, and reload the page. If you changed the resume,
+   skills, links or contact details, also run: node tools/build_resume.js
+   (Also update the title and descriptions in index.html,
    since search engines and link previews read those.)
 
    - Leave a string empty ("") or a list empty ([]) to hide that bit.

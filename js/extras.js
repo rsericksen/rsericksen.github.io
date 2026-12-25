@@ -9,6 +9,8 @@ const Extras = (() => {
     stars: ["Staring Contest", "You poked a person in the face five times and were rewarded with outer space. This teaches a terrible lesson."],
     hockey: ["Keep Your Head Up", "You stepped onto the ice with a very large defenseman. Fortunately for you, you ARE the very large defenseman."],
     cats: ["Unauthorized Roommates", "You let two cats onto the taskbar. They live here now. You work for them. Congratulations on the new job."],
+    bass: ["Felt, Not Heard", "You picked up somebody else's bass without asking and played it at full confidence. The neighbors would like a word. The word is 'again.'"],
+    fox: ["What Does He Say", "You found a fox living behind the taskbar. He was there the whole time. He has seen your browsing habits, and he's choosing to be cool about it."],
     crawler: ["Going Down?", "You saw a stairwell and thought it was a good idea. That's exactly how these things start."],
     desktop: ["Nested Computing", "You found a computer inside a website inside your computer. Please don't look for another one inside that."],
   };
@@ -22,6 +24,7 @@ const Extras = (() => {
     ["Potion of Neon Soda", "Restores 10 health. Turns your tongue a color with no name."],
     ["Left Hockey Glove", "Smells incredible, in the original sense of the word."],
     ["Cartridge of Blowing Into", "Never proven to help. Everyone does it anyway."],
+    ["Spiked Collar of Confidence", "+3 to entrances. Not machine washable."],
     ["Spare Tiara", "Princess Kiwi already has one. She will be taking this one too."],
   ];
 
@@ -65,6 +68,57 @@ const Extras = (() => {
       draw();
     },
   });
+
+  // Every achievement earned so far, to read again. The rest stay a mystery.
+  const achievementsApp = (store) => ({
+    title: "Achievements", icon: "loot", w: 38, h: 42,
+    render(body) {
+      const found = store.get("eggs", []).filter((name) => ACHIEVEMENTS[name]), all = Object.keys(ACHIEVEMENTS).length;
+      body.append(h("div", { class: "loot" },
+        h("p", {}, `Earned: ${found.length} of ${all}`),
+        h("ul", { class: "field", tabindex: "0", "data-focus": true, "aria-label": "Achievements" },
+          found.map((name) => h("li", {}, h("b", {}, ACHIEVEMENTS[name][0]), h("p", { class: "prose" }, ACHIEVEMENTS[name][1]))),
+          found.length < all && h("li", {}, h("b", {}, "???"), h("p", { class: "prose" }, `${all - found.length} still out there. Start > Run > help has hints.`)))));
+    },
+  });
+
+  /* Jagger pops up from behind the taskbar, says hi and ducks back down */
+  const onFirefox = /firefox|fxios/i.test(navigator.userAgent);
+  const FOX_SAYS = [
+    // Browsers
+    onFirefox ? "you're on Firefox? excellent taste. I'm biased." : "you're not on Firefox. I'm not mad. my tail is just like this.",
+    "yes, there's a browser named after me. no, I don't see a dime.",
+    "best viewed in Netscape Navigator. second best viewed by a fox.",
+    "I miss Netscape. you could make a sandwich while the page loaded.",
+    "shh. if someone picks up the phone, we both disappear.",
+    // Dungeon Crawler Carl
+    "new achievement! you talked to a fox. reward: more fox.",
+    "if you find a stairwell on this page, bring snacks. and pants.",
+    "the cat with the tiara says I'm in her party now. I wasn't asked.",
+    "I'm not a boss fight. I'm more of a safe room with a tail.",
+    "I opened a loot box once. it had a smaller loot box in it. and judgment.",
+    // Everything else
+    "nice website. needs more fox.",
+    "go Devils.",
+    "somebody left a bass around here somewhere.",
+    "if you get lost, I'll find you. it's kind of my job.",
+  ];
+  let fox, foxLine;
+  function showFox() {
+    fox?.remove();
+    let timer;
+    const say = h("span", { class: "meow", role: "status" });
+    const el = fox = h("button", { type: "button", class: "peek", "aria-label": "Jagger the fox", onclick: talk }, say, h("img", { src: "images/jagger.svg", alt: "", width: 124, height: 130 }));
+    function talk() {
+      const lines = FOX_SAYS.filter((l) => l !== foxLine);
+      say.textContent = foxLine = lines[(Math.random() * lines.length) | 0];
+      el.classList.remove("down");
+      clearTimeout(timer);
+      timer = setTimeout(() => { say.textContent = ""; el.classList.add("down"); timer = setTimeout(() => el.remove(), 500); }, 6000);
+    }
+    document.body.append(el);
+    talk();
+  }
 
   /* Hockey: you're #4. Stop the puck carriers before they reach your net. */
   const hockeyApp = (store) => ({
@@ -256,5 +310,5 @@ const Extras = (() => {
     });
   }
 
-  return { toggleCats, toast, lootApp, hockeyApp };
+  return { toggleCats, showFox, toast, lootApp, achievementsApp, hockeyApp };
 })();

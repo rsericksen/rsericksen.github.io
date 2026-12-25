@@ -59,7 +59,8 @@ const Shell = (() => {
 
   document.title = CONTENT.name;
   $("print-resume").className = "doc";
-  $("print-resume").append(...resumeDoc());
+  document.documentElement.classList.add("js");
+  $("print-resume").replaceChildren(...resumeDoc());
   Settings.apply(Settings.load());
   matchMedia("(max-width: 640px), (pointer: coarse)").addEventListener("change", () => Settings.apply(Settings.load()));
   clock();
