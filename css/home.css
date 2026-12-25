@@ -74,9 +74,9 @@
   .foot-body { background: var(--field); color: var(--field-text); box-shadow: var(--sunken); padding: 1.6rem 1rem; text-align: center; display: grid; gap: 1.4rem; justify-items: center; }
   .ring { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; }
   .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+  .buttons img { display: block; image-rendering: pixelated; }
   .badge { width: 132px; height: 46px; padding: 0 6px; display: grid; place-content: center; font: 700 12px/1.15 Verdana, Geneva, sans-serif; border: 3px outset #ccc; text-align: center; }
-  .badge.a { background: #000; color: #0f0; font-family: "Courier New", monospace; }
-  .badge.b { background: linear-gradient(90deg, #004, #06c); color: #fff; }
   .badge.c { background: repeating-linear-gradient(-45deg, #000 0 9px, #fc0 9px 18px); color: #000; }
   .badge.c span { background: #fc0; padding: 2px 4px; }
   .badge.d { background: #fff; color: #800080; font-family: "Comic Sans MS", "Chalkboard SE", cursive; }

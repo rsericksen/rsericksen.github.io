@@ -186,7 +186,10 @@
   $("foot").append(pane("bottom", "The bottom of the page", "file", h("div", { class: "foot-body" },
     ring.length > 0 && h("div", { class: "ring" }, outLink(hop(-1).url, "btn", "<< Previous"), h("span", {}, "My webring"),
       h("button", { type: "button", class: "btn", onclick: () => window.open(hop((Math.random() * ring.length) | 0).url, "_blank", "noopener") }, "Random"), outLink(hop(0).url, "btn", "Next >>")),
-    h("div", { class: "badges" }, badge("a", "Made with a text editor"), badge("b", "Best viewed at 800 x 600"), badge("c", "Under construction", () => egg("hotdog")), badge("d", "Y2K ready!", () => egg("trash")), badge("e", "Let's go Devils!", () => egg("hockey")), badge("f", "Mind the stairwell", () => egg("crawler")), badge("g", "Best viewed with a fox", () => egg("fox"))),
+    h("div", { class: "badges" }, badge("c", "Under construction", () => egg("hotdog")), badge("d", "Y2K ready!", () => egg("trash")), badge("e", "Let's go Devils!", () => egg("hockey")), badge("f", "Mind the stairwell", () => egg("crawler")), badge("g", "Best viewed with a fox", () => egg("fox"))),
+    c.buttons?.length > 0 && h("div", { class: "buttons" }, c.buttons.map((b) => h("picture", {},
+      b.still && h("source", { media: "(prefers-reduced-motion: reduce)", srcset: `images/buttons/${b.name}-still.png` }),
+      h("img", { src: `images/buttons/${b.name}.gif`, alt: b.alt, width: 88, height: 31, loading: "lazy" })))),
     rainbow, h("p", { class: "fine" }, `\u00a9 ${new Date().getFullYear()} ${c.name}`, speck, h("br"), tally), counter()))); // the counter moves down here on small screens
   showTally();
 

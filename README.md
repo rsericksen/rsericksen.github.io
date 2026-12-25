@@ -36,4 +36,5 @@ The page title, description and link preview are in `index.html`.
 ## Credits
 
 - The pixel fonts are "MS Sans Serif" and "MS Sans Serif Bold" by lou, licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), by way of [98.css](https://github.com/jdan/98.css). Details are in [`fonts/CREDITS.txt`](fonts/CREDITS.txt).
-- This is a fan-made tribute. It isn't affiliated with Microsoft, Sony, Square Enix, the New Jersey Devils, or *Dungeon Crawler Carl*.
+- The 88x31 buttons are originals from the 1990s and 2000s, by way of [The 88x31 GIF Collection](https://cyber.dabamos.de/88x31/). They belong to whoever made them.
+- This is a fan-made tribute. It isn't affiliated with Microsoft, Sony, Square Enix, the New Jersey Devils, *Dungeon Crawler Carl*, or any of the companies on the buttons.

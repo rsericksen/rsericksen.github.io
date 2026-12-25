@@ -146,6 +146,23 @@ const CONTENT = {
     { name: "LinkedIn", url: "https://www.linkedin.com/in/rsericksen" },
   ],
 
+  // Genuine 88x31 buttons, looted from the ruins of the old web. The file is
+  // images/buttons/<name>.gif. Animated ones also need a <name>-still.png, and "still: true".
+  buttons: [
+    { name: "netscape", alt: "Netscape Now! 3.0" },
+    { name: "explorer", alt: "Get Microsoft Internet Explorer", still: true },
+    { name: "800x600", alt: "Best viewed at 800 x 600" },
+    { name: "notepad", alt: "Made with Notepad, the right way" },
+    { name: "geocities", alt: "GeoCities", still: true },
+    { name: "winamp", alt: "Built listening to Winamp" },
+    { name: "psx", alt: "PSX Power", still: true },
+    { name: "icq", alt: "Download ICQ", still: true },
+    { name: "windows98", alt: "Microsoft Windows 98" },
+    { name: "html", alt: "Got HTML?" },
+    { name: "hotdog", alt: "HotDog Now!", still: true },
+    { name: "firefox", alt: "Firefox Now!" },
+  ],
+
   // The town crier. Paid by the asterisk. Scrolls across the welcome window
   ticker: "Welcome to my homepage!  ***  Thanks for stopping by  ***  Sign the guestbook before you go  ***  There may be a few secrets hidden around here...",
 
