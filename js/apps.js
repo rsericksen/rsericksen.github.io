@@ -18,6 +18,33 @@ function bigMonitor(screen) {
     <svg x="13" y="13" width="101" height="64" viewBox="0 0 101 64" preserveAspectRatio="none">${screen}</svg></svg>` }).content.firstChild;
 }
 
+// Bends the picture like the front of an old tube TV, then adds scanlines and glare.
+// Everything is in TV pixels: the screen is 180 x 130, starting at 30, 18.
+// Without canvas you just get the flat picture underneath. Nobody dies.
+function drawTube(canvas, tv, face) {
+  const W = 180, H = 130, R = Math.min(4, Math.max(2, Math.ceil(devicePixelRatio || 1))), w = W * R, hh = H * R, BOW = 0.045;
+  const layer = () => { const c = h("canvas", { width: w, height: hh }); return [c, c.getContext("2d")]; };
+  const [flat, a] = layer(), [rows, b] = layer(), g = canvas.getContext("2d");
+  if (!g || !tv.naturalWidth || !face?.naturalWidth) return;
+  a.imageSmoothingEnabled = false;
+  a.drawImage(tv, 30, 18, W, H, 0, 0, w, hh);
+  const s = Math.max(100 / face.naturalWidth, 114 / face.naturalHeight), fw = 100 / s, fh = 114 / s;
+  a.drawImage(face, (face.naturalWidth - fw) / 2, (face.naturalHeight - fh) / 2, fw, fh, 8 * R, 8 * R, 100 * R, 114 * R);
+  const shrink = (i, n) => 1 - BOW * ((i + 0.5) / n * 2 - 1) ** 2; // 1 in the middle, less toward the edges
+  for (let y = 0; y < hh; y++) { const k = w * shrink(y, hh); b.drawImage(flat, 0, y, w, 1, (w - k) / 2, y, k, 1); }
+  canvas.width = w; canvas.height = hh;
+  g.fillStyle = "#17131d"; g.fillRect(0, 0, w, hh);
+  for (let x = 0; x < w; x++) { const k = hh * shrink(x, w); g.drawImage(rows, x, 0, 1, hh, x, (hh - k) / 2, 1, k); }
+  g.fillStyle = "rgba(0, 0, 12, .2)";
+  for (let y = 0; y < hh; y += 2 * R) g.fillRect(0, y, w, R);
+  const shade = g.createRadialGradient(w / 2, hh / 2, hh * 0.45, w / 2, hh / 2, w * 0.62);
+  shade.addColorStop(0, "rgba(0, 0, 10, 0)"); shade.addColorStop(1, "rgba(0, 0, 10, .5)");
+  g.fillStyle = shade; g.fillRect(0, 0, w, hh);
+  const glare = g.createRadialGradient(w * 0.24, hh * 0.08, 0, w * 0.24, hh * 0.08, w * 0.5);
+  glare.addColorStop(0, "rgba(255, 255, 255, .2)"); glare.addColorStop(1, "rgba(255, 255, 255, 0)");
+  g.fillStyle = glare; g.fillRect(0, 0, w, hh);
+}
+
 function resumeDoc() {
   const c = CONTENT, r = c.resume;
   const job = (j) => h("div", { class: "job" },
@@ -66,10 +93,15 @@ const APPS = {
         e.stopPropagation(); // a button press isn't a poke
         if (!faces[n]?.hidden) return;
         faces.forEach((f, i) => { f.hidden = i !== n; });
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) faces[n].animate?.([{ filter: "brightness(4) saturate(0)" }, { filter: "none" }], { duration: 240, easing: "steps(4)" });
+        paint();
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) tube.animate?.([{ filter: "brightness(4) saturate(0)" }, { filter: "none" }], { duration: 240, easing: "steps(4)" });
       };
+      const set = h("img", { class: "tv", src: "images/playstation.png", alt: "", width: 240, height: 268 });
+      const tube = h("canvas", { class: "tube", "aria-hidden": "true", width: 1, height: 1 });
+      const paint = () => drawTube(tube, set, faces.find((f) => !f.hidden));
+      for (const img of [set, ...faces]) img.addEventListener("load", paint);
       const tv = [
-        h("img", { class: "tv", src: "images/playstation.png", alt: "", width: 240, height: 268 }), faces,
+        set, faces, tube,
         faces.length > 1 && [1, 2].map((n) => h("button", { class: "pad p" + n, type: "button", "aria-label": "Controller " + n, onclick: swap(n - 1) })),
       ];
       const general = h("div", {},

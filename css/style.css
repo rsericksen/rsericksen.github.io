@@ -163,6 +163,7 @@ input.field, select.field { min-height: 2.3rem; width: 100%; }
 .portrait img { position: absolute; image-rendering: pixelated; }
 .portrait .tv { inset: 0; width: 100%; height: 100%; }
 .portrait .face { left: 15.8333%; top: 9.7015%; width: 41.6667%; height: 42.5373%; object-fit: cover; }
+.portrait .tube { position: absolute; left: 12.5%; top: 6.7164%; width: 75%; height: 48.5075%; border-radius: 7px / 6px; pointer-events: none; }
 .portrait .pad { position: absolute; top: 82.5%; width: 30%; height: 17.5%; padding: 0; border: 0; background: none; cursor: pointer; }
 .portrait .p1 { left: 2.5%; }
 .portrait .p2 { left: 67.5%; }
