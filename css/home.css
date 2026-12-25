@@ -1,4 +1,4 @@
-/* The scrolling homepage. Windows, buttons and colours come from style.css. */
+/* The homepage: a menu, and one window at a time. Windows, buttons and colours come from style.css. */
 @media screen {
   body.home { display: block; height: auto; min-height: 100%; overflow: visible; padding-bottom: calc(var(--task) + env(safe-area-inset-bottom)); }
   #backdrop { position: fixed; inset: 0; z-index: -1; background: var(--desk); }
@@ -9,12 +9,20 @@
   #sections { display: grid; gap: 1.6rem; grid-template-columns: minmax(0, 1fr); }
   #page .window { position: relative; scroll-margin-top: 1rem; }
   #page .titlebar { touch-action: auto; }
+  #sections { align-items: start; }
+  #sections > [hidden] { display: none; }
+  #sections > .window:focus { outline: none; }
+  #home .win-body, #home .hero { flex: 1; }
+  #home .hero { display: flex; flex-direction: column; justify-content: center; }
+  #home .hero .rainbow { width: 100%; margin-inline: auto; }
   .home .controls { gap: .2rem; }
   .home .controls button { width: 2rem; height: 1.6rem; }
   .home { --bar: 2.1rem; }
   @media (min-width: 900px) {
     #page { grid-template-columns: 17rem minmax(0, 1fr); }
-    #welcome, #foot { grid-column: 1 / -1; }
+    #foot { grid-column: 1 / -1; }
+    #sections > .window:not(.rolled) { min-height: 32rem; }
+    #foot .counter { display: none; }
     #side { position: sticky; top: 1rem; align-self: start; }
   }
   @media (pointer: coarse) {
@@ -26,7 +34,7 @@
   /* Welcome */
   .hero { background: var(--field); color: var(--field-text); box-shadow: var(--sunken); padding: 2.4rem 1.6rem 1.8rem; text-align: center; overflow: hidden; }
   .hero-hi { font: italic clamp(1.2rem, 4.6vw, 1.5rem)/1.4 "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive; }
-  .wordart { font: 900 clamp(3rem, 9.5vw, 7.2rem)/1.1 "Arial Black", Impact, "Helvetica Neue", sans-serif; letter-spacing: -.02em; padding: .1em 0 .16em; overflow-wrap: anywhere;
+  .wordart { font: 900 clamp(3rem, 11.5cqw, 7.2rem)/1.1 "Arial Black", Impact, "Helvetica Neue", sans-serif; letter-spacing: -.02em; padding: .1em 0 .16em; overflow-wrap: anywhere;
     background: linear-gradient(#ffe600 12%, #ff7a00 45%, #e4007c 72%, #6a00c8); -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(1px 1px #30005c) drop-shadow(3px 3px #9a9ab0); transform: skewX(-6deg); }
   .hero-role { font: 700 1.3rem/1.5 Verdana, Geneva, sans-serif; }
@@ -40,15 +48,19 @@
   /* Sidebar */
   .side-body { background: var(--field); color: var(--field-text); box-shadow: var(--sunken); padding: .8rem; }
   #side nav a { display: flex; align-items: center; gap: .8rem; padding: .5rem .4rem; }
-  #side nav a:hover { background: var(--sel); color: var(--sel-text); }
+  #side nav a:is(:hover, [aria-current]) { background: var(--sel); color: var(--sel-text); }
   #side nav .icon { width: 2.1rem; height: 2.1rem; }
   .new { font: italic 700 1rem/1 Arial, sans-serif; color: #c00; background: #ff0; padding: .2rem .4rem; animation: blink 1.2s steps(1) 6; }
   @keyframes blink { 50% { opacity: 0; } }
   .counter { text-align: center; padding: 1rem .4rem .4rem; }
   .digits { display: flex; justify-content: center; margin: .5rem 0; }
   .digits b { background: linear-gradient(#444, #000 50%, #222 51%); color: #fff; font: 700 1.6rem/1 "Courier New", monospace; padding: .4rem .35rem; border: 1px solid #888; }
-  @media (max-width: 899px) { #side nav ul { display: grid; grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { #side .new { display: none; } }
+  @media (max-width: 899px) {
+    #side :is(.counter, .new) { display: none; }
+    #side nav ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: .2rem; }
+    #side nav a { flex-direction: column; gap: .3rem; text-align: center; }
+  }
+  @media (min-width: 560px) and (max-width: 899px) { #side nav ul { grid-template-columns: repeat(6, 1fr); } }
 
   /* Sections grow to fit, so the page scrolls instead of each window */
   #sections .details { max-height: none; }

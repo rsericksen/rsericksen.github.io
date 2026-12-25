@@ -121,6 +121,11 @@ const CONTENT = {
       detail: "Play Othello against an AI, or let two AIs fight it out. Built with Phil Knock and James Baker Coe.",
       code: "https://github.com/rsericksen/othello-ai",
     },
+    {
+      name: "This Website", tags: "JavaScript, HTML, CSS, Questionable Decisions",
+      detail: "New achievement! You went looking for a project while standing inside the project. Bold strategy. It's plain JavaScript with no frameworks and no build step, plus a playable bass, a hockey game, two cats and more secrets than a resume should have. Reward: you're already looking at it. There is no refund.",
+      code: "https://github.com/rsericksen/rsericksen.github.io",
+    },
   ],
 
   links: [

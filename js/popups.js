@@ -1,5 +1,5 @@
-/* On the homepage, WM.open("resume") scrolls to that section, and anything
-   that isn't a section opens as a small floating window. */
+/* On the homepage, WM.open("resume") swaps that window into view (home.js does
+   the swapping), and anything that isn't a section opens as a small floating window. */
 const WM = (() => {
   const open_ = new Map(); // id -> { el, task, back }
   let z = 8000;

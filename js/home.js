@@ -119,7 +119,7 @@
   }
 
   const ticker = c.ticker && h("button", { type: "button", class: "ticker", "aria-pressed": "false", title: "Click to pause", onclick: () => ticker.setAttribute("aria-pressed", ticker.getAttribute("aria-pressed") !== "true") }, h("span", {}, c.ticker));
-  $("welcome").append(pane("home", "Welcome", "link", [
+  $("sections").append(pane("home", "Welcome", "link", [
     h("div", { class: "hero" },
       h("p", { class: "hero-hi" }, "Welcome to the homepage of"), h("h1", { class: "wordart" }, c.name),
       h("p", { class: "hero-role" }, c.role), h("p", { class: "fine" }, c.tagline), h("hr", { class: "rainbow" }),
@@ -145,11 +145,29 @@
     $("sections").append(section);
   }
 
+  /* One window shows at a time. The address says which (#resume), so links, bookmarks
+     and the Back button all work. No address, or one we don't know, means Home. */
+  const pages = ["home", ...ids];
+  const names = { home: "Home", ...Shell.labels, contact: "Guestbook" }, icons = (id) => (id === "home" ? "link" : APPS[id].icon);
+  function show(e) {
+    const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    const next = $(id);
+    for (const p of pages) $(p).hidden = p !== id;
+    for (const a of document.querySelectorAll("#side nav a")) a.hash === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    if (next.classList.contains("rolled")) next.querySelector(".controls button").click();
+    // whatever was focused may have just been hidden, so carry on from the new window
+    if (e && !document.activeElement?.closest("#side, #taskbar, .popup, #" + id)) next.focus({ preventScroll: true });
+    const top = next.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * 0.6) next.scrollIntoView();
+  }
+  for (const p of pages) $(p).tabIndex = -1;
+
   const visits = store.get("visits", 0) + 1;
   store.set("visits", visits);
+  const counter = () => h("div", { class: "counter" }, "Times you've visited:", h("div", { class: "digits", role: "img", "aria-label": String(visits) }, [...String(visits).padStart(5, "0")].map((d) => h("b", {}, d))));
   $("side").append(pane("nav", "Explore", "folder", h("div", { class: "side-body" },
-    h("nav", { "aria-label": "Sections" }, h("ul", {}, ids.map((id) => h("li", {}, h("a", { href: "#" + id }, icon(APPS[id].icon), id === "contact" ? "Guestbook" : Shell.labels[id], id === "projects" && h("span", { class: "new" }, "NEW!")))))),
-    h("div", { class: "counter" }, "Times you've visited:", h("div", { class: "digits", role: "img", "aria-label": String(visits) }, [...String(visits).padStart(5, "0")].map((d) => h("b", {}, d)))))));
+    h("nav", { "aria-label": "Sections" }, h("ul", {}, pages.map((id) => h("li", {}, h("a", { href: "#" + id }, icon(icons(id)), names[id], id === "projects" && h("span", { class: "new" }, "NEW!")))))),
+    counter())));
 
   const badge = (cls, text, fn) => h(fn ? "button" : "div", { class: "badge " + cls, type: fn && "button", onclick: fn }, h("span", {}, text));
   const ring = c.webring, hop = (i) => ring[(i + ring.length) % ring.length];
@@ -159,11 +177,11 @@
     ring.length > 0 && h("div", { class: "ring" }, outLink(hop(-1).url, "btn", "<< Previous"), h("span", {}, "My webring"),
       h("button", { type: "button", class: "btn", onclick: () => window.open(hop((Math.random() * ring.length) | 0).url, "_blank", "noopener") }, "Random"), outLink(hop(0).url, "btn", "Next >>")),
     h("div", { class: "badges" }, badge("a", "Made with a text editor"), badge("b", "Best viewed at 800 x 600"), badge("c", "Under construction", () => egg("hotdog")), badge("d", "Y2K ready!", () => egg("trash")), badge("e", "Let's go Devils!", () => egg("hockey")), badge("f", "Mind the stairwell", () => egg("crawler")), badge("g", "Best viewed with a fox", () => egg("fox"))),
-    rainbow, h("p", { class: "fine" }, `\u00a9 ${new Date().getFullYear()} ${c.name}`, speck, h("br"), tally))));
+    rainbow, h("p", { class: "fine" }, `\u00a9 ${new Date().getFullYear()} ${c.name}`, speck, h("br"), tally), counter()))); // the counter moves down here on small screens
   showTally();
 
   Shell.startMenu([
-    ...ids.map((id) => [APPS[id].icon, id === "contact" ? "Guestbook" : Shell.labels[id], () => WM.open(id)]), null,
+    ...pages.map((id) => [icons(id), names[id], () => WM.open(id)]), null,
     ["display", "Display", () => WM.open("display")], ["loot", "Achievements", showAchievements], ["file", "Run...", run], null,
     ["shutdown", "Shut Down...", () => Shell.shutDown(() => scrollTo(0, 0))],
   ]);
@@ -184,6 +202,6 @@
   });
   console.log("%cPsst. Start > Run > help", "font: 16px monospace; color: #0a0");
 
-  // The sections didn't exist when the browser first looked for #resume
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  addEventListener("hashchange", show);
+  show();
 }
