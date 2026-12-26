@@ -200,6 +200,17 @@ input.field, select.field { min-height: 2.3rem; width: 100%; }
 .portrait .pad { position: absolute; top: 82.5%; width: 30%; height: 17.5%; padding: 0; border: 0; background: none; cursor: pointer; }
 .portrait .p1 { left: 2.5%; }
 .portrait .p2 { left: 67.5%; }
+.portrait .power { left: 27%; top: 68.7%; width: 46%; height: 14%; }
+.splash { position: absolute; left: 12.5%; top: 6.7164%; width: 75%; height: 48.5075%; border-radius: 7px / 6px; display: grid; place-content: center; justify-items: center; gap: 5px; color: #fff; font-size: 11px; line-height: 1.2; animation: power-off 4.2s both;
+  background: repeating-linear-gradient(#0000 0 1px, #0006 1px 2px), #050508; }
+.splash > * { animation: power-on 4.2s both; }
+.splash b { font-size: 20px; letter-spacing: 4px; margin-right: -4px; }
+.splash .gems { display: grid; grid-template-columns: 9px 9px; gap: 4px; rotate: 45deg; margin: 6px 0 9px; }
+.splash i { height: 9px; background: #3fd09a; }
+.splash i:nth-child(2) { background: #f0605a; } .splash i:nth-child(3) { background: #f08ac0; } .splash i:nth-child(4) { background: #7a9cf0; }
+@keyframes power-off { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes power-on { 0%, 12% { opacity: 0; } 30%, 72% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .splash, .splash > * { animation: none; } }
 .about-name { font-size: 2.2rem; line-height: 1.1; font-weight: 700; }
 .about-role { font-size: 1.1rem; margin-top: .5rem; }
 .prose { font: 1.4rem/1.5 Verdana, Geneva, "DejaVu Sans", sans-serif; }

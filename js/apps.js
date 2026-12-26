@@ -45,6 +45,25 @@ function drawTube(canvas, tv, face) {
   g.fillStyle = glare; g.fillRect(0, 0, w, hh);
 }
 
+// What the console plays when you switch it on. Written from scratch, so nobody's lawyers need to boot up.
+function startupChime(audio, out) {
+  const t = audio.currentTime + 0.05;
+  const note = (type, freq, at, attack, length, level) => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t + at);
+    g.gain.linearRampToValueAtTime(level, t + at + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + at + length);
+    o.connect(g).connect(out);
+    o.start(t + at); o.stop(t + at + length + 0.05);
+  };
+  for (const f of [73.42, 110, 146.83, 147.6]) note("triangle", f, 0, 0.9, 3.9, 0.09); // the big warm hum
+  [587.33, 880, 739.99, 1318.51].forEach((f, i) => { // the sparkle
+    note("sine", f, 1.1 + i * 0.17, 0.01, 2.2, 0.08);
+    note("sine", f * 2.01, 1.1 + i * 0.17, 0.01, 0.9, 0.025);
+  });
+}
+
 function resumeDoc() {
   const c = CONTENT, r = c.resume;
   const job = (j) => h("div", { class: "job" },
@@ -107,8 +126,24 @@ const APPS = {
       const tube = h("canvas", { class: "tube", "aria-hidden": "true", width: 1, height: 1 });
       const paint = () => drawTube(tube, set, faces.find((f) => !f.hidden));
       for (const img of [set, ...faces]) img.addEventListener("load", paint);
+      // Power button. Black screen, hum, sparkle, and back to where you were.
+      let audio, line;
+      const greetings = ["Crawler found. Pants not found.", "Now loading: the next floor down", "Save points have been removed.", "Your cat outranks you."];
+      const power = (e) => {
+        e.stopPropagation();
+        const box = e.currentTarget.parentNode;
+        if (box.querySelector(".splash")) return;
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (Audio) { audio ??= new Audio(); audio.resume(); startupChime(audio, audio.destination); }
+        const fresh = greetings.filter((g) => g !== line);
+        line = fresh[(Math.random() * fresh.length) | 0];
+        const boot = h("div", { class: "splash", role: "status" },
+          h("div", { class: "gems", "aria-hidden": "true" }, h("i"), h("i"), h("i"), h("i")), h("b", {}, "RYAN"), h("span", {}, line));
+        box.append(boot);
+        setTimeout(() => boot.remove(), 4200);
+      };
       const tv = [
-        set, faces, tube,
+        set, faces, tube, h("button", { class: "pad power", type: "button", "aria-label": "Switch on the console", onclick: power }),
         faces.length > 1 && [1, 2].map((n) => h("button", { class: "pad p" + n, type: "button", "aria-label": "Controller " + n, onclick: swap(n - 1) })),
       ];
       const general = h("div", {},
