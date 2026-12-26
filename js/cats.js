@@ -96,6 +96,51 @@ const CATS = {
       "..LLLL...LLLL.....LLLLL....LLLLL....",
     ],
   },
+  // SPECIAL GUEST: Queen Francine, calico, of the hardware store in Richmond, Virginia.
+  // In 2025 she boarded a delivery truck, inspected North Carolina, and was driven home by staff.
+  // She isn't lost. She's on patrol. Type her name and she'll swing by.
+  Francine: {
+    speed: 95, pace: 160,
+    title: "Queen Francine of Richmond",
+    says: ["I have a truck now.", "I wasn't lost. I was inspecting North Carolina.", "Aisle 9. Ask for me.", "The staff came to get me. As they should.", "Eighty-five miles. No regrets.", "Two weeks of vacation. I'd earned it."],
+    colors: { K: "#14141c", S: "#2f63a8", H: "#8fb4e4", Z: "#1f4478", V: "#241c28", Q: "#ffffff", E: "#bfe4f4", X: "#8a8c94", B: "#ffe680", L: "#e03030",
+      W: "#fbf6ea", O: "#e08a34", D: "#2c2628", I: "#e8a8a0", Y: "#b8c850", P: "#0c0c0c", N: "#e08a8a", R: "#d03038", U: "#3060d0", G: "#ff9a2e" },
+    body: [
+      "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK..............",
+      "KHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHK..............",
+      "KSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSK..............",
+      "KSKKKKKKKKKKKKKKKKKSSSSSSSSSSSSSK..............",
+      "KSKVOVVVVVVVVVVVVVKSSSSSSSSSSSSSK..............",
+      "KSKVOOVVVVVVVVVDDVKSSSSSSSSSSSSSK..............",
+      "KSKVOIOVVVVVVVDIDVKSSSSSSSSSSSSSKKKKKKKKKKK....",
+      "KSKVOOOOOWWWDDDDDVKSQQSSQSQSSQSSKHHHHHHHHHK....",
+      "KSKVOOOOOWWWDDDDDVKSQSQSQSQSQSQSKSSKKKKKKKK....",
+      "KSKVOOYPOWWWDYPDDVKSQQSSQSQSQQQSKSSKHHEEEEK....",
+      "KSKVOOYPWWWWWYPDDVKSQSQSQSQSQSQSKSSKEEEEEEK....",
+      "KSKVWWWWWWNWWWWWWVKSQSQSSQSSQSQSKSSKEEEEEEKKKKK",
+      "KSKVVWWWWWDWWWWWVVKSSSSSSSSSSSSSKSSKEEEEEEKSSSK",
+      "KSKVVVWWWWWWWWWVVVKSSSSSSSSSSSSSKSSKKKKKKKKSSBK",
+      "KSKVVVRRUURRUURRVVKSSSSSSSSSSSSSKSSSSSSSSSSSSBK",
+      "LSKVVOOWWWGWWWDDVVKSSSSSSSSSSSSSKSSSSSSSSSSSSSK",
+      "LSKKKKKKKKKKKKKKKKKSSSSSSSSSSSSSKSSSSSSSSSSSSSK",
+      "KZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZKZZZZZZZZZZZZZK",
+      "KZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZKZZZZZZZZZZZZZK",
+      "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
+    ],
+    stand: [
+      "......KKKKKK.......................KKKKKK......",
+      ".....KKXXXXKK.....................KKXXXXKK.....",
+      ".....KKHXXHKK.....................KKHXXHKK.....",
+      "......KKKKKK.......................KKKKKK......",
+    ],
+    step: [
+      "......KKKKKK.......................KKKKKK......",
+      ".....KKXXXXKK.....................KKXXXXKK.....",
+      ".....KKXHHXKK.....................KKXHHXKK.....",
+      "......KKKKKK.......................KKKKKK......",
+    ],
+  },
 };
 
 // Roll a d8. On a 1, someone gets wise or someone starts yelling.

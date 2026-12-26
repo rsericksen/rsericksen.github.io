@@ -40,6 +40,8 @@
     desktop: () => Shell.boot(() => { try { sessionStorage.setItem("booted", "1"); } catch { /* fine */ } location.href = "desktop.html"; }),
   };
   const aliases = { kiwi: "cats", fig: "cats", jagger: "fox" };
+  // Royalty doesn't do achievements. She isn't on the list, and she'd like you to know that's on purpose.
+  const guests = { francine: Extras.showFrancine };
   const total = Object.keys(eggs).length;
   const showAchievements = () => WM.popup("achievements", Extras.achievementsApp(store, () => showCleared(), startOver));
   const tally = h("button", { type: "button", class: "tally", title: "Read your achievements", onclick: showAchievements });
@@ -131,7 +133,8 @@
         const name = input.value.trim().toLowerCase().replace(/\.exe$/, "");
         if (!name) return;
         WM.close("run");
-        if (Object.hasOwn(aliases, name)) egg(aliases[name]);
+        if (Object.hasOwn(guests, name)) guests[name]();
+        else if (Object.hasOwn(aliases, name)) egg(aliases[name]);
         else if (Object.hasOwn(eggs, name)) egg(name);
         else if (name === "help") say("Help", "Try the name of a small explosive, some garbage, a snack in a bun, the night sky, a very blue screen, the sport with a puck, somebody stuck in a dungeon, a furry roommate by name, a guitar with two strings missing, a clever orange animal, or the thing your icons sit on.", true);
         else say(input.value, `Cannot find "${input.value}". Type help if you're stuck.`);
@@ -232,8 +235,8 @@
   addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.("input, textarea, select")) return;
     keys = [...keys, e.key.toLowerCase()].slice(-10);
-    const name = keys.join(" ") === konami ? "desktop" : [...Object.keys(eggs), ...Object.keys(aliases)].find((n) => keys.join("").endsWith(n));
-    if (name) { keys = []; egg(aliases[name] || name); }
+    const name = keys.join(" ") === konami ? "desktop" : [...Object.keys(eggs), ...Object.keys(aliases), ...Object.keys(guests)].find((n) => keys.join("").endsWith(n));
+    if (name) { keys = []; if (guests[name]) guests[name](); else egg(aliases[name] || name); }
   });
   console.log("%cPsst. Start > Run > help", "font: 16px monospace; color: #0a0");
 

@@ -21,11 +21,11 @@ const Extras = (() => {
   const LOOT = [
     ["Free Trial CD-ROM", "1,000 free hours of something. Also works as a coaster."],
     ["Dial-Up Scroll", "Summons a horrible screech. Nobody in the house can use the phone."],
-    ["Boots of Slight Squeaking", "+2 to being noticed."],
+    ["Lynx of Ambidexterity", "Flips upside down for left-handed crawlers. +5 to dexterity, in whichever hand you like."],
     ["Slap Bracelet of Binding", "Banned in most schools and all dungeons."],
     ["Mullet of Protection", "Business in the front, +4 armor in the back."],
-    ["Unlabeled Floppy Disk", "Contains either a lost novel or a virus. Possibly both."],
-    ["Potion of Neon Soda", "Restores 10 health. Turns your tongue a color with no name."],
+    ["Nomad of Brief Adventure", "An entire 16-bit console in your hands. +10 to everything, until the batteries die. You have about two hours."],
+    ["Liquid Crystal Letdown", "Grandma swore it was the same game. -5 to morale, +10 to saying thank you."],
     ["Left Hockey Glove", "Smells incredible, in the original sense of the word."],
     ["Cartridge of Blowing Into", "Never proven to help. Everyone does it anyway."],
     ["Spiked Collar of Confidence", "+3 to entrances. Not machine washable."],
@@ -110,7 +110,7 @@ const Extras = (() => {
   });
 
   /* FLOOR BOSS DEFEATED. The floor was a homepage. The boss was your free time.
-     For finding every secret: one Legendary box, four color schemes and a level for Ryan. */
+     For finding every secret: one Legendary box, seven color schemes and a level for Ryan. */
   const clearedApp = (store, total, calm) => ({
     title: "Floor Cleared", icon: "loot", w: 38, h: 40,
     render(body, win) {
@@ -131,7 +131,7 @@ const Extras = (() => {
         box.classList.remove("shake");
         prize.append(
           h("h3", {}, "You got: Bag of Old Handhelds!"),
-          h("p", { class: "prose" }, "Soul-bound. Needs ten batteries, and every one of them is dead. Grants four color schemes, which now live in Display."),
+          h("p", { class: "prose" }, "Soul-bound. Needs twenty-two batteries, and every one of them is dead. Grants seven color schemes, which now live in Display."),
           h("div", { class: "row" }, Settings.handhelds.map(([id, name]) => wear(id, name)), wear("standard", "Regular colors")),
           h("p", { class: "prose" }, "Also, Ryan absorbed the leftover experience and reached level 99. He did nothing to earn this."),
           h("div", { class: "row" }, h("button", { type: "button", class: "btn", onclick: () => { WM.close("cleared"); WM.open("about"); } }, "Go look at him")));
@@ -371,6 +371,7 @@ const Extras = (() => {
     });
     let last = performance.now();
     const mine = cats;
+    setTimeout(() => { if (cats === mine) showFrancine(); }, 30000); // she heard there were cats
     requestAnimationFrame(function frame(now) {
       if (cats !== mine) return;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), end = document.documentElement.clientWidth;
@@ -396,5 +397,33 @@ const Extras = (() => {
     });
   }
 
-  return { toggleCats, showFox, toast, lootApp, achievementsApp, clearedApp, stairsApp, hockeyApp };
+  // Francine's delivery route: across the taskbar, left to right, one stop on request.
+  // With reduced motion she parks in the middle for a while instead.
+  function showFrancine() {
+    if (document.querySelector(".truck")) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, me = CATS.Francine;
+    const say = h("span", { class: "meow", role: "status" }), svg = catSprite("Francine");
+    let line, parked = 0, x = calm ? innerWidth / 2 - 70 : -150, last = performance.now();
+    const el = h("button", { type: "button", class: "cat truck", "aria-label": "Francine, in a delivery truck", onclick() {
+      say.textContent = line = catLine("Francine", line);
+      parked = 2.5 + line.length * 0.05;
+    } }, say, svg);
+    document.body.append(el);
+    say.textContent = me.title;
+    if (calm) parked = 12;
+    requestAnimationFrame(function drive(now) {
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), end = document.documentElement.clientWidth;
+      last = now;
+      if (parked > 0) { if ((parked -= dt) <= 0) { say.textContent = ""; if (calm) return el.remove(); } }
+      else x += me.speed * dt;
+      if (x > end) return el.remove();
+      el.style.transform = `translateX(${Math.round(x)}px)`;
+      const half = say.offsetWidth / 2 + 4, middle = x + el.offsetWidth / 2;
+      say.style.marginLeft = `${Math.max(half, Math.min(end - half, middle)) - middle}px`;
+      svg.classList.toggle("step", parked <= 0 && (now / me.pace) % 2 < 1);
+      requestAnimationFrame(drive);
+    });
+  }
+
+  return { toggleCats, showFrancine, showFox, toast, lootApp, achievementsApp, clearedApp, stairsApp, hockeyApp };
 })();

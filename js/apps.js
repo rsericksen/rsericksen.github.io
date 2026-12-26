@@ -68,14 +68,15 @@ function resumeDoc() {
 const Settings = {
   defaults: { scheme: "standard", wall: "auto", font: "auto" },
   // Prizes for finding every secret. Batteries not included, then or now.
-  handhelds: [["dmg", "Pea Soup", 1989], ["pocket", "Pocket Gray", 1996], ["gbc", "Atomic Purple", 1998], ["gba", "Indigo Advance", 2001]],
+  handhelds: [["dmg", "Pea Soup", 1989], ["gamegear", "Battery Eater", 1990], ["virtualboy", "Red Headache", 1995], ["pocket", "Pocket Gray", 1996],
+    ["gbc", "Atomic Purple", 1998], ["gba", "Indigo Advance", 2001], ["psp", "Piano Black", 2004]],
   load() {
     try { return { ...this.defaults, ...JSON.parse(localStorage.getItem("display")) }; } catch { return { ...this.defaults }; }
   },
   apply(s) {
     const home = document.body.classList.contains("home");
     const large = s.font === "large" || (s.font === "auto" && (home || matchMedia("(max-width: 640px), (pointer: coarse)").matches));
-    Object.assign(document.documentElement.dataset, { scheme: s.scheme, wall: s.wall === "auto" ? (home ? "stars" : "none") : s.wall, font: large ? "large" : "small" });
+    Object.assign(document.documentElement.dataset, { scheme: s.scheme, wall: s.wall !== "auto" ? s.wall : s.scheme === "psp" ? "waves" : home ? "stars" : "none", font: large ? "large" : "small" });
     WM.relayout();
     const color = getComputedStyle(document.documentElement).getPropertyValue("--desk").trim();
     document.querySelector('meta[name="theme-color"]').content = color;

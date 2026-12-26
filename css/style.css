@@ -33,14 +33,30 @@
 :root:is([data-scheme="dmg"], [data-scheme="pocket"]) { --face: #dedede; --hi: #fff; --light: #eee; --shadow: #6a6a6a; --dark: #111; --title-a: #0c0c0c; --title-b: #242424; --off-a: #1c1c1c; --off-b: #282828; --off-text: #fff; --sel: #0c0c0c; --muted: #080808; --link: #000; --desk: #8a8a8a; }
 :root[data-scheme="gbc"] { --face: #b9a7dc; --light: #d6caee; --hi: #f6f0ff; --shadow: #6c5a96; --dark: #1c1230; --title-a: #4b2a8c; --title-b: #8447b8; --off-a: #5f5080; --off-b: #78689c; --off-text: #fff; --sel: #4b2a8c; --field: #fffdf5; --link: #5a1fb0; --muted: #3a2c5c; --desk: #4a3480; }
 :root[data-scheme="gba"] { --face: #a9aedb; --light: #c8ccee; --hi: #f0f2ff; --shadow: #555a94; --dark: #0e1030; --title-a: #2a2a78; --title-b: #3f55b8; --off-a: #4c5080; --off-b: #666b9c; --off-text: #fff; --sel: #2a2a78; --field: #f7faff; --link: #1c2fb8; --muted: #2a2c58; --desk: #2c2e74; }
+/* Red on black, in a tripod, on your face. */
+:root[data-scheme="virtualboy"] { --face: #1e1e1e; --text: #fff; --light: #3a3a3a; --shadow: #000; --hi: #9a9a9a; --dark: #6a6a6a; --title-a: #000; --title-b: #333; --off-a: #000; --off-b: #141414; --off-text: #fff; --sel: #fff; --sel-text: #000; --field: #000; --field-text: #fff; --link: #fff; --muted: #fff; --desk: #000; }
+:root[data-scheme="gamegear"] { --face: #3a3c42; --text: #fff; --light: #50535a; --shadow: #1c1d20; --hi: #868a94; --dark: #000; --title-a: #003c9e; --title-b: #0068d0; --off-a: #26272b; --off-b: #44474e; --off-text: #fff; --sel: #b8102c; --field: #f4faff; --link: #0030c0; --muted: #c8ccd6; --desk: #17181b; }
+:root[data-scheme="psp"] { --face: #26282e; --text: #f2f4f8; --light: #383b43; --shadow: #0e0f12; --hi: #6a7080; --dark: #000; --title-a: #08080a; --title-b: #3b4a6b; --off-a: #141518; --off-b: #30333b; --off-text: #d8dce6; --sel: #2563c4; --field: #131418; --field-text: #f0f2f6; --link: #8ec5ff; --muted: #b8beca; --desk: #123070; }
+[data-wall="waves"] :is(#desktop, #backdrop) { background: linear-gradient(160deg, #0a1c4a, #1f58b0 55%, #0a1c4a); overflow: hidden; isolation: isolate; }
+[data-wall="waves"] :is(#desktop, #backdrop)::before, [data-wall="waves"] :is(#desktop, #backdrop)::after { content: ""; position: absolute; z-index: -1; left: 0; top: 30%; width: 300%; height: 45%; pointer-events: none; animation: drift 40s linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath d='M0 100C100 20 200 20 300 100S500 180 600 100V130C500 200 400 190 300 120S100 40 0 130z' fill='%23fff' fill-opacity='.13'/%3E%3Cpath d='M0 100C100 20 200 20 300 100S500 180 600 100' fill='none' stroke='%23fff' stroke-opacity='.35'/%3E%3C/svg%3E") 0 0 / 33.3333% 100% repeat-x; }
+[data-wall="waves"] :is(#desktop, #backdrop)::after { top: 42%; opacity: .7; animation-duration: 64s; animation-direction: reverse; }
+@keyframes drift { to { transform: translateX(-33.3333%); } }
+@media (prefers-reduced-motion: reduce) { [data-wall="waves"] :is(#desktop, #backdrop)::before, [data-wall="waves"] :is(#desktop, #backdrop)::after, [data-scheme="gamegear"] #clock::before { animation: none !important; } }
+/* The power light. Fine for two minutes, which is about right. */
+[data-scheme="gamegear"] #clock::before { content: ""; width: .8rem; height: .8rem; margin-right: .7rem; border-radius: 50%; background: #ff2a2a; box-shadow: 0 0 .6rem #ff2a2a; animation: dying 1.6s 120s steps(2, jump-none) infinite; }
+@keyframes dying { to { background: #400; box-shadow: none; } }
 @media screen {
+  /* Game Gear: colors turned up too far, backlight strongest in the middle */
+  :root[data-scheme="gamegear"]::before { content: ""; position: fixed; inset: 0; z-index: 10000; pointer-events: none; background: radial-gradient(#fff1, #0000 45%, #0003), linear-gradient(#0000 2px, #0001 0) 0 0 / 3px 3px; -webkit-backdrop-filter: saturate(1.7); backdrop-filter: saturate(1.7); }
+  :root[data-scheme="virtualboy"] body::after { content: ""; position: fixed; inset: 0; z-index: 10001; pointer-events: none; background: #ff1414; mix-blend-mode: multiply; }
   /* The color ones keep their colors, behind a faint pixel grid and an unlit screen */
   :root:is([data-scheme="gbc"], [data-scheme="gba"])::before { content: ""; position: fixed; inset: 0; z-index: 10000; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(#0000 2px, #0001 0) 0 0 / 3px 3px, linear-gradient(90deg, #0000 2px, #0001 0) 0 0 / 3px 3px, #fffaea; }
   :root[data-scheme="gba"]::before { background-color: #dfe6ff; }
-  :root:is([data-scheme="dmg"], [data-scheme="pocket"])::before,
+  :root:is([data-scheme="dmg"], [data-scheme="pocket"], [data-scheme="virtualboy"])::before,
   :root[data-scheme="dmg"]::after,
   :root[data-scheme="dmg"] body::after { content: ""; position: fixed; inset: 0; z-index: 10000; pointer-events: none; }
-  :root:is([data-scheme="dmg"], [data-scheme="pocket"])::before { background: #808080; mix-blend-mode: saturation; }
+  :root:is([data-scheme="dmg"], [data-scheme="pocket"], [data-scheme="virtualboy"])::before { background: #808080; mix-blend-mode: saturation; }
   :root[data-scheme="dmg"] body::after { z-index: 10001; background: #95a900; mix-blend-mode: multiply; }
   :root[data-scheme="dmg"]::after { z-index: 10002; background: #0f380f; mix-blend-mode: screen; }
 }
@@ -304,4 +320,4 @@ input.field, select.field { min-height: 2.3rem; width: 100%; }
 }
 
 /* Black parts of icons need an edge on the black High Contrast background */
-@media screen { [data-scheme="contrast"] :is(.desk-icon, .titlebar, #tasks, #start-items) .icon { filter: drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff); } }
+@media screen { :is([data-scheme="contrast"], [data-scheme="virtualboy"], [data-scheme="psp"]) :is(.desk-icon, .titlebar, #tasks, #start-items) .icon { filter: drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff); } }
